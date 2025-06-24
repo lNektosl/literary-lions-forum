@@ -1,0 +1,7 @@
+services:
+  server:
+    build: .
+    container_name: literary-lions
+    restart: always
+    ports:
+      - 22538:22538
