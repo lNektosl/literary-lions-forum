@@ -1,7 +1,11 @@
 package main
 
-import "fmt"
+import (
+	"forum/frontend"
+)
 
 func main() {
-	fmt.Println("ping")
+	server := frontend.ForumServer{}
+
+	server.Run()
 }
