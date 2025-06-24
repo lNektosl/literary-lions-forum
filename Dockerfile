@@ -4,10 +4,11 @@ RUN apk add --no-cache go sqlite
 
 RUN mkdir -p /app
 WORKDIR /app
-COPY ./* .
+COPY . .
 
 
-RUN go build -o literary-lions-server .
+RUN go mod tidy
+RUN go build -o forum .
 
 
-CMD /bin/sh -c "./literary-lions-server"
+CMD /bin/sh -c "./forum"
