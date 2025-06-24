@@ -17,12 +17,12 @@ func (server *ForumServer) Run() {
 
 	portNumber := 22538
 
-	log.Printf("Server is running at: http://localhost:%d/", portNumber)
+	log.Printf("server running at: http://localhost:%d/", portNumber)
 
 	err := http.ListenAndServe(":"+strconv.Itoa(portNumber), mux)
 
 	if errors.Is(err, http.ErrServerClosed) {
-		log.Println("server closed.")
+		log.Println("server closed")
 	} else if err != nil {
 		log.Fatalf("error running server: %s\n", err.Error())
 	}
