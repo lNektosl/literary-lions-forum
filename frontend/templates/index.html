@@ -7,6 +7,7 @@
     <title>Page Title</title>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <link rel="stylesheet" href="/frontend/static/style.css">
+    <script src="/frontend/static/sidebar.js"></script>
 </head>
 
 <body>
@@ -29,6 +30,27 @@
         </div>
     </div>
 
+    <!--side bar-->
+<div class="sidebar-wrapper">
+  <div class="sidebar" id="sidebar">
+    <!--side bar content-->
+    <h3>Sections</h3>
+    <ul>
+      <li><a href="#">Main</a></li>
+      <li><a href="#">Themes</a></li>
+      <li><a href="#">Profile</a></li>
+      <li><a href="#">Settings</a></li>
+    </ul>
+  </div>
+  <button class="toggle-btn" id="toggleBtn" onclick="toggleSidebar()">☰</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+
+
+
+
     <div class="container">
         <!--posts-->>
         <div class="post-feed">
@@ -37,40 +59,49 @@
                 <div class="post-content">
                     <div class="post-header">
                         <span class="name">Lorem ipsum dolor</span>
-                        <span class="timestamp">2ч назад</span>
+                        <span class="timestamp">2 hours ago</span>
                     </div>
                     <div class="post-text">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum aspernatur nulla modi officia totam, odit id incidunt nam expedita commodi sequi itaque consequuntur reiciendis voluptatem necessitatibus repudiandae. Repellendus, aspernatur nostrum, perferendis assumenda hic quibusdam quo a laboriosam laborum reprehenderit accusantium.
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum aspernatur nulla modi officia
+                        totam, odit id incidunt nam expedita commodi sequi itaque consequuntur reiciendis voluptatem
+                        necessitatibus repudiandae. Repellendus, aspernatur nostrum, perferendis assumenda hic quibusdam
+                        quo a laboriosam laborum reprehenderit accusantium.
                     </div>
                 </div>
             </div>
         </div>
 
-                <div class="post-feed">
+        <div class="post-feed">
             <div class="post-card">
                 <div class="post-avatar"><img src="/frontend/static/img/book.png" alt=""></div>
                 <div class="post-content">
                     <div class="post-header">
                         <span class="name">Lorem ipsum dolor</span>
-                        <span class="timestamp">2ч назад</span>
+                        <span class="timestamp">2 hours ago</span>
                     </div>
                     <div class="post-text">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum aspernatur nulla modi officia totam, odit id incidunt nam expedita commodi sequi itaque consequuntur reiciendis voluptatem necessitatibus repudiandae. Repellendus, aspernatur nostrum, perferendis assumenda hic quibusdam quo a laboriosam laborum reprehenderit accusantium.
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum aspernatur nulla modi officia
+                        totam, odit id incidunt nam expedita commodi sequi itaque consequuntur reiciendis voluptatem
+                        necessitatibus repudiandae. Repellendus, aspernatur nostrum, perferendis assumenda hic quibusdam
+                        quo a laboriosam laborum reprehenderit accusantium.
                     </div>
                 </div>
             </div>
         </div>
 
-                <div class="post-feed">
+        <div class="post-feed">
             <div class="post-card">
                 <div class="post-avatar"><img src="/frontend/static/img/book.png" alt=""></div>
                 <div class="post-content">
                     <div class="post-header">
                         <span class="name">Lorem ipsum dolor</span>
-                        <span class="timestamp">2ч назад</span>
+                        <span class="timestamp">2 hours ago</span>
                     </div>
                     <div class="post-text">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum aspernatur nulla modi officia totam, odit id incidunt nam expedita commodi sequi itaque consequuntur reiciendis voluptatem necessitatibus repudiandae. Repellendus, aspernatur nostrum, perferendis assumenda hic quibusdam quo a laboriosam laborum reprehenderit accusantium.
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum aspernatur nulla modi officia
+                        totam, odit id incidunt nam expedita commodi sequi itaque consequuntur reiciendis voluptatem
+                        necessitatibus repudiandae. Repellendus, aspernatur nostrum, perferendis assumenda hic quibusdam
+                        quo a laboriosam laborum reprehenderit accusantium.
                     </div>
                 </div>
             </div>
@@ -81,26 +112,26 @@
 
 
 
-        <footer class="footer">
-            <div class="container flex-footer">
-                <div class="footer-section">
-                    <h4>Literary-Lions.com</h4>
-                    <p>Roaring About Books!</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Quick Links</h4>
-                    <a href="/">Home</a>
-                </div>
-                <div class="footer-section">
-                    <h4>Contact</h4>
-                    <p>Email: support@definitelycare.com</p>
-                    <p>Phone: +1 234 567 890</p>
-                </div>
+    <footer class="footer">
+        <div class="container flex-footer">
+            <div class="footer-section">
+                <h4>Literary-Lions.com</h4>
+                <p>Roaring About Books!</p>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Literary-Lions.com. All rights reserved.</p>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="/">Home</a>
             </div>
-        </footer>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: support@definitelycare.com</p>
+                <p>Phone: +1 234 567 890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Literary-Lions.com. All rights reserved.</p>
+        </div>
+    </footer>
 
 
 </body>
