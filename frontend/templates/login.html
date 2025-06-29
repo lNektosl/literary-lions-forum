@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Page Title</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel="stylesheet" href="/frontend/static/css/style.css">
+    <link rel="stylesheet" href="/frontend/static/css/login.css">
+    <script src="/frontend/static/sidebar.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="flex-container item-center header-content">
+            <a href="/" class="header-link">
+                <img class="logo" src="/frontend/static//img/logo.PNG" alt="logo">
+                <h1>Literary Lions</h1>
+            </a>
+        </div>
+    </header>
+    <!-- Naviagtion -->
+    <div class="nav-menu">
+        <div class="nav-container flex-container container">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/" class="nav-link">Topics</a>
+            <a href="/" class="nav-link">Registartion/Login</a>
+            <a href="/" class="nav-link">Profile</a>
+        </div>
+    </div>
+
+    <!--side bar-->
+    <div class="sidebar-wrapper">
+        <div class="sidebar" id="sidebar">
+            <!--side bar content-->
+            <h3>Sections</h3>
+            <ul>
+                <li><a href="#">Main</a></li>
+                <li><a href="#">Themes</a></li>
+                <li><a href="#">Profile</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+        </div>
+        <button class="toggle-btn" id="toggleBtn" onclick="toggleSidebar()">☰</button>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+
+
+
+
+    <div class="container login-wrapper">
+
+        <div class="login-box">
+            <h2>Welcome Back</h2>
+            <form>
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your name" required />
+
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••" required />
+
+                <div class="btns">
+                    <button type="submit" class="btn-primary">Log In</button>
+                    <button type="button" class="btn-secondary">Register</button>
+                </div>
+            </form>
+        </div>
+
+        <!--End of container-->
+    </div>
+
+
+
+    <footer class="footer">
+        <div class="container flex-footer">
+            <div class="footer-section">
+                <h4>Literary-Lions.com</h4>
+                <p>Roaring About Books!</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="/">Home</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: support@definitelycare.com</p>
+                <p>Phone: +1 234 567 890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Literary-Lions.com. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
