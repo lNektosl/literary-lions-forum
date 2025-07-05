@@ -1,6 +1,8 @@
 package endpoints
 
 import (
+	"forum/data"
+	"forum/data/dto"
 	"net/http"
 )
 
@@ -9,5 +11,8 @@ func GetPostPage(w http.ResponseWriter, r *http.Request) {
 }
 
 func GetPostFormPage(w http.ResponseWriter, r *http.Request) {
-	RenderTemplate(w, "postForm.html", nil)
+	d := dto.PostFormDTO{
+		JS: data.IsJSFeatureEnabled(),
+	}
+	RenderTemplate(w, "postForm.html", d)
 }
