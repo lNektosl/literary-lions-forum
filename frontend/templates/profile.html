@@ -6,26 +6,26 @@
     <meta http-equiv='X-UA-Compatible' content='IE=edge'>
     <title>Page Title</title>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <link rel="stylesheet" href="/frontend/static/css/style.css">
-    <link rel="stylesheet" href="/frontend/static/css/profile.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/profile.css">
 </head>
 
 <body>
     <header>
         <div class="flex-container item-center header-content">
             <a href="/" class="header-link">
-                <img class="logo" src="/frontend/static//img/logo.PNG" alt="logo">
+                <img class="logo" src="/static/img/logo.PNG" alt="logo">
                 <h1>Literary Lions</h1>
             </a>
         </div>
     </header>
-        <!-- Naviagtion -->
+    <!-- Naviagtion -->
     <div class="nav-menu">
         <div class="nav-container flex-container container">
             <a href="/" class="nav-link">Home</a>
             <a href="/" class="nav-link">Topics</a>
-            <a href="/" class="nav-link">Registartion/Login</a>
-            <a href="/" class="nav-link">Profile</a>
+            <a href="/login" class="nav-link">Registartion/Login</a>
+            <a href="/profile" class="nav-link">Profile</a>
         </div>
     </div>
 
@@ -37,33 +37,14 @@
         <nav>
             <h3>Sections</h3>
             <ul>
-                <li><a href="#">Main</a></li>
+                <li><a href="/">Main</a></li>
                 <li><a href="#">Themes</a></li>
-                <li><a href="#">Profile</a></li>
+                <li><a href="/profile">Profile</a></li>
                 <li><a href="#">Settings</a></li>
             </ul>
         </nav>
     </aside>
     <div class="overlay"></div>
-
-    <!--side bar-->
-    <input type="checkbox" id="sidebar-toggle" hidden>
-    <label for="sidebar-toggle" class="toggle-label">☰</label>
-
-    <aside class="sidebar">
-        <nav>
-            <h3>Sections</h3>
-            <ul>
-                <li><a href="#">Main</a></li>
-                <li><a href="#">Themes</a></li>
-                <li><a href="#">Profile</a></li>
-                <li><a href="#">Settings</a></li>
-            </ul>
-        </nav>
-    </aside>
-    <div class="overlay"></div>
-
-
 
 
 
@@ -71,7 +52,7 @@
     <div class="container profile-wrapper">
         <div class="profile-box">
             <div class="profile-header">
-                <img src="/frontend/static/img/pngegg.png" alt="User Avatar" class="avatar">
+                <img src="/static/img/pngegg.png" alt="User Avatar" class="avatar">
                 <h2>John Doe</h2>
             </div>
 
@@ -93,8 +74,12 @@
                     <li><a href="#">Top 10 Book Themes</a></li>
                 </ul>
             </div>
-
-            <button class="edit-btn">Edit Profile</button>
+            <div class="btns-wrapper">
+                <div class="btns">
+                    <button class="btn">Edit Profile</button>
+                    <a class="btn" href="/post_form">Create Post</a>
+                </div>
+            </div>
         </div>
 
 

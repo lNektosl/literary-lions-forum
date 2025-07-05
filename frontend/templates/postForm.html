@@ -6,8 +6,8 @@
     <meta http-equiv='X-UA-Compatible' content='IE=edge'>
     <title>Page Title</title>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <link rel="stylesheet" href="/frontend/static/css/style.css">
-    <link rel="stylesheet" href="/frontend/static/css/post.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/post.css">
 
 </head>
 
@@ -16,7 +16,7 @@
     <header>
         <div class="flex-container item-center header-content">
             <a href="/" class="header-link">
-                <img class="logo" src="/frontend/static//img/logo.PNG" alt="logo">
+                <img class="logo" src="/static/img/logo.PNG" alt="logo">
                 <h1>Literary Lions</h1>
             </a>
         </div>
@@ -26,8 +26,8 @@
         <div class="nav-container flex-container container">
             <a href="/" class="nav-link">Home</a>
             <a href="/" class="nav-link">Topics</a>
-            <a href="/" class="nav-link">Registartion/Login</a>
-            <a href="/" class="nav-link">Profile</a>
+            <a href="/login" class="nav-link">Registartion/Login</a>
+            <a href="/profile" class="nav-link">Profile</a>
         </div>
     </div>
 
@@ -39,15 +39,14 @@
         <nav>
             <h3>Sections</h3>
             <ul>
-                <li><a href="#">Main</a></li>
+                <li><a href="/">Main</a></li>
                 <li><a href="#">Themes</a></li>
-                <li><a href="#">Profile</a></li>
+                <li><a href="/profile">Profile</a></li>
                 <li><a href="#">Settings</a></li>
             </ul>
         </nav>
     </aside>
     <div class="overlay"></div>
-
 
 
 
@@ -110,6 +109,6 @@
 
 
 </body>
-<script src="/frontend/static/script.js"></script>
+<script src="/static/script.js"></script>
 
 </html>
