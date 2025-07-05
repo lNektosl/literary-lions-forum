@@ -1,11 +1,3 @@
-function toggleSidebar() {
-  const sidebar = document.getElementById('sidebar');
-  const overlay = document.getElementById('overlay');
-
-  sidebar.classList.toggle('open');
-  overlay.classList.toggle('visible');
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   const imageUpload = document.getElementById('imageUpload');
   const imagePreview = document.getElementById('imagePreview');

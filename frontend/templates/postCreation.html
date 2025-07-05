@@ -32,9 +32,11 @@
     </div>
 
     <!--side bar-->
-    <div class="sidebar-wrapper">
-        <div class="sidebar" id="sidebar">
-            <!--side bar content-->
+    <input type="checkbox" id="sidebar-toggle" hidden>
+    <label for="sidebar-toggle" class="toggle-label">☰</label>
+
+    <aside class="sidebar">
+        <nav>
             <h3>Sections</h3>
             <ul>
                 <li><a href="#">Main</a></li>
@@ -42,11 +44,9 @@
                 <li><a href="#">Profile</a></li>
                 <li><a href="#">Settings</a></li>
             </ul>
-        </div>
-        <button class="toggle-btn" id="toggleBtn" onclick="toggleSidebar()">☰</button>
-    </div>
-
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+        </nav>
+    </aside>
+    <div class="overlay"></div>
 
 
 

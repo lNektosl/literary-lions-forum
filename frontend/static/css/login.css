@@ -36,6 +36,7 @@
     background-color: #3e75a2;
     color: #ffffff;
     font-size: 15px;
+    margin-left: -10px;
 }
 
 .login-box input::placeholder {
