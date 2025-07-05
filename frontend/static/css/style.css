@@ -200,6 +200,14 @@ a {
   box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
 }
 
+a .post-card {
+  transition: transform 0.2s ease;
+}
+
+a .post-card:hover {
+  transform: scale(1.05);
+}
+
 .post-avatar {
   width: 64px;
   height: 64px;
@@ -291,23 +299,27 @@ a {
   background: rgba(0, 0, 0, 0.4);
   z-index: 1000;
 }
+
 .sidebar h3 {
   margin-top: 0;
   font-size: 18px;
   margin-bottom: 10px;
 }
+
 .sidebar ul {
   list-style: none;
   padding: 0;
 }
+
 .sidebar ul li {
   margin-bottom: 10px;
 }
+
 .sidebar ul li a {
   color: white;
   text-decoration: none;
 }
 
-.sidebar ul li :hover{
+.sidebar ul li :hover {
   color: #3e75a2;
 }
