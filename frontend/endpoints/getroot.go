@@ -1,10 +1,12 @@
 package endpoints
 
 import (
-	"log"
+	"html/template"
 	"net/http"
 )
 
 func GetRoot(w http.ResponseWriter, r *http.Request) {
-	log.Println("Received / request.")
+	tmpl := template.Must(template.ParseFiles("frontend/templates/index.html"))
+
+	tmpl.Execute(w, nil)
 }

@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Old London';
-  src: url('/frontend/static/fonts/OldLondon.ttf') format('truetype');
+  src: url('/static/fonts/OldLondon.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
