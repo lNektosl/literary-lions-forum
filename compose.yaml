@@ -5,3 +5,5 @@ services:
     restart: always
     ports:
       - 22538:22538
+    environment:
+      - JS=${JS:-false}

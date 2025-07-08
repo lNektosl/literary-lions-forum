@@ -2,6 +2,8 @@ module forum
 
 go 1.24.1
 
+require github.com/gorilla/mux v1.8.1
+
 require modernc.org/sqlite v1.38.0
 
 require (
