@@ -9,7 +9,7 @@ import (
 func main() {
 	err := database.InitDB()
 	if err != nil {
-		log.Fatal("Database initialization failed: %v", err)
+		log.Fatalf("Database initialization failed: %v", err)
 	}
 	server := frontend.ForumServer{}
 
