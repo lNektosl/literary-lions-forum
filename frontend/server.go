@@ -6,20 +6,30 @@ import (
 	"log"
 	"net/http"
 	"strconv"
+
+	"github.com/gorilla/mux"
 )
 
 type ForumServer struct {
 }
 
 func (server *ForumServer) Run() {
-	mux := http.NewServeMux()
-	mux.HandleFunc("/", endpoints.GetRoot)
+	r := mux.NewRouter()
+
+	r.HandleFunc("/", endpoints.GetRootPage).Methods("GET")
+	r.HandleFunc("/profile", endpoints.GetProfilePage).Methods("GET")
+	r.HandleFunc("/post", endpoints.GetPostPage).Methods("GET")
+	r.HandleFunc("/post_form", endpoints.GetPostFormPage).Methods("GET")
+	r.HandleFunc("/login", endpoints.GetLoginPage).Methods("GET")
+	r.HandleFunc("/registration", endpoints.GetRegistrationPage).Methods("GET")
+
+	r.PathPrefix("/static/").Handler(http.StripPrefix("/static/", http.FileServer(http.Dir("frontend/static"))))
 
 	portNumber := 22538
 
 	log.Printf("server running at: http://localhost:%d/", portNumber)
 
-	err := http.ListenAndServe(":"+strconv.Itoa(portNumber), mux)
+	err := http.ListenAndServe(":"+strconv.Itoa(portNumber), r)
 
 	if errors.Is(err, http.ErrServerClosed) {
 		log.Println("server closed")
