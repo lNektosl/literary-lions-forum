@@ -4,7 +4,6 @@ import (
 	"database/sql"
 	"log"
 	"os"
-	"strings"
 
 	_ "modernc.org/sqlite"
 )
@@ -14,7 +13,7 @@ var DB *sql.DB
 // InitDB initializes the database connection and creates tables
 func InitDB() error {
 	var err error
-	
+
 	// Open SQLite database (creates the file if it doesn't exist)
 	DB, err = sql.Open("sqlite", "./forum.db") // Note: "sqlite" not "sqlite3"
 	if err != nil {
@@ -27,7 +26,7 @@ func InitDB() error {
 	}
 
 	log.Println("Database connected successfully")
-	
+
 	// Create tables from schema.sql
 	err = createTables()
 	if err != nil {
@@ -52,23 +51,14 @@ func createTables() error {
 	}
 
 	schema := string(schemaBytes)
-	
+
 	// Split into individual SQL statements
-	statements := strings.Split(schema, ";")
-	
-	for _, statement := range statements {
-		statement = strings.TrimSpace(statement)
-		if statement == "" || strings.HasPrefix(statement, "--") {
-			continue // Skip empty lines and comments
-		}
-		
-		_, err := DB.Exec(statement)
-		if err != nil {
-			log.Printf("Error executing SQL: %s\nError: %v", statement, err)
-			return err
-		}
+
+	_, err = DB.Exec(schema)
+	if err != nil {
+		return err
 	}
-	
+
 	log.Println("Database tables created successfully")
 	return nil
 }
