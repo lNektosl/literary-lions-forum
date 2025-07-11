@@ -1,16 +1,97 @@
 package queries
 
-import "forum/data"
+import (
+	"forum/backend/database"
+	"forum/data"
+)
 
-// Get a post's data from the database.
-// TODO implement.
-func GetPost(UID uint64) data.Post {
-	return data.Post{
-		UID:      UID,
-		UserUID:  69,
-		Title:    "not-implemented-title",
-		Contents: "not-implemented-contents",
-		Likes:    69,
-		Dislikes: 69,
+func CreatePost(userID uint64, title, content string) error {
+	query := `INSERT INTO posts (user_id, title, content) VALUES (?, ?, ?)`
+	db := database.GetDB()
+	_, err := db.Exec(query, userID, title, content)
+	return err
+}
+
+func GetPostByID(id uint64) (*data.Post, error) {
+	// Get basic post data
+	query := `SELECT id, user_id, title, content, created_at FROM posts WHERE id = ?`
+
+	db := database.GetDB()
+	row := db.QueryRow(query, id)
+
+	var post data.Post
+	err := row.Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.CreatedAt)
+	if err != nil {
+		return nil, err
 	}
+
+	// Get like count
+	likeQuery := `SELECT COUNT(*) FROM likes WHERE post_id =? AND is_like = TRUE`
+	row = db.QueryRow(likeQuery, id)
+	row.Scan(&post.Likes)
+
+	// GEt dislike count
+	dislikeQuery := `SELECT COUNT(*) FROM likes WHERE post_id = ? AND is_like = FALSE`
+	row = db.QueryRow(dislikeQuery, post.ID)
+	row.Scan(&post.Dislikes)
+
+	return &post, nil
+}
+
+func GetPostsByUser(userID uint64) ([]data.Post, error) {
+	query := `SELECT id, user_id, title, content, created_at FROM posts WHERE user_id = ? ORDER BY created_at DESC`
+
+	db := database.GetDB()
+	rows, err := db.Query(query, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var posts []data.Post
+
+	for rows.Next() {
+		var post data.Post
+		err := rows.Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.CreatedAt)
+		if err != nil {
+			return nil, err
+		}
+
+		// Get like count for this post
+		likeQuery := `SELECT COUNT(*) FROM likes WHERE post_id = ? AND is_like = TRUE`
+		row := db.QueryRow(likeQuery, post.ID)
+		row.Scan(&post.Likes)
+
+		// Get dislike count for this post
+		dislikeQuery := `SELECT COUNT(*) FROM likes WHERE post_id = ? AND is_like = FALSE`
+		row = db.QueryRow(dislikeQuery, post.ID)
+		row.Scan(&post.Dislikes)
+
+		posts = append(posts, post)
+	}
+	return posts, nil
+}
+
+func UpdatePost(id uint64, title, content string) error {
+	query := `UPDATE posts SET title = ?, content = ? WHERE id = ?`
+
+	db := database.GetDB()
+	_, err := db.Exec(query, title, content, id)
+	return err
+}
+
+func DeletePost(id uint64) error {
+	query := `DELETE FROM posts WHERE id =?`
+
+	db := database.GetDB()
+	_, err := db.Exec(query, id)
+	return err
+}
+
+func GetPost(id uint64) data.Post {
+	post, err := GetPostByID(id)
+	if err != nil {
+		return data.Post{} // return empty post on error
+	}
+	return *post
 }

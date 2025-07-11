@@ -1,10 +1,15 @@
 package data
 
+import (
+	"time"
+)
+
 type Post struct {
-	UID      uint64 // Unique identifier. Comments have the same UID.
-	UserUID  uint64 // Unique identifier of poster.
-	Title    string // Title, should be a single line with a character limit.
-	Contents string // Contents, should have a character limit.
-	Likes    uint64 // Number of likes, zero if creating a new post.
-	Dislikes uint64 // Number of dislikes, zero if creating a new post.
+	ID        uint64    `json:"id"`         // Unique identifier. Comments have the same UID.
+	UserID    uint64    `json:"user_id"`    // Unique identifier of poster.
+	Title     string    `json:"title"`      // Title, should be a single line with a character limit.
+	Content   string    `json:"content"`    // Contents, should have a character limit.
+	CreatedAt time.Time `json:"created_at"` // Database: posts.created_at
+	Likes     uint64    `json:"likes"`      // Number of likes, zero if creating a new post.
+	Dislikes  uint64    `json:"dislikes"`   // Number of dislikes, zero if creating a new post.
 }
