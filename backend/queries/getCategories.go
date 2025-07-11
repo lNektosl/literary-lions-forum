@@ -89,7 +89,7 @@ func GetPostsByCategory(categoryID uint64) ([]data.Post, error) {
         var post data.Post
         
         // Copy data from database row into our struct
-        err := rows.Scan(&post.UID, &post.UserUID, &post.Title, &post.Contents, &post.Likes, &post.Dislikes)
+        err := rows.Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.Likes, &post.Dislikes)
         if err != nil {
             return nil, err
         }
