@@ -21,10 +21,20 @@ func CreateUser(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if UserDTO.Password != UserDTO.PasswordConformation {
-		http.Redirect(w, r, "/register?error=password_mismatch", http.StatusSeeOther)
+		http.Redirect(w, r, "/registration?error=password_mismatch", http.StatusSeeOther)
 		return
 	}
+	b, _ := queries.UserExistsByEmail(UserDTO.Email)
 
+	if b {
+		http.Redirect(w, r, "/registration?error=email_exists", http.StatusSeeOther)
+		return
+	}
+	b, _ = queries.UserExistsByName(UserDTO.Email)
+	if b {
+		http.Redirect(w, r, "/registration?error=username_exists", http.StatusSeeOther)
+		return
+	}
 	err = queries.CreateUser(UserDTO.Username, UserDTO.Email, UserDTO.Password)
 
 	if err != nil {
