@@ -1,7 +1,11 @@
 package data
 
+import "time"
+
 type User struct {
-	UID    uint64 // Unique identifier.
-	Handle string // Unique handle.
-	Name   string // Display name.
+	ID    uint64 `json:"id"` 
+	Username string `json:"username"`
+	Email string `json:"email"`
+	PasswordHash string `json:"-"` // "-" hides from JSON
+	CreatedAt time.Time `json:"created_at"`
 }

@@ -64,7 +64,7 @@ func GetPostsByCategory(categoryID uint64) ([]data.Post, error) {
     // This SQL joins posts with post_categories table
     // It finds all posts that are linked to the specified category
     query := `
-        SELECT p.id, p.user_id, p.title, p.content, 0 as likes, 0 as dislikes
+        SELECT p.id, p.user_id, p.title, p.content, p.created_at,0 as likes, 0 as dislikes
         FROM posts p
         JOIN post_categories pc ON p.id = pc.post_id
         WHERE pc.category_id = ?
@@ -89,7 +89,7 @@ func GetPostsByCategory(categoryID uint64) ([]data.Post, error) {
         var post data.Post
         
         // Copy data from database row into our struct
-        err := rows.Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.Likes, &post.Dislikes)
+        err := rows.Scan(&post.ID, &post.UserID, &post.Title, &post.Content,&post.CreatedAt, &post.Likes, &post.Dislikes)
         if err != nil {
             return nil, err
         }
