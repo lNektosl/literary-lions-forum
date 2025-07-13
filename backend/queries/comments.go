@@ -3,34 +3,32 @@ package queries
 import (
 	"forum/backend/database"
 	"forum/data"
-
 )
 
 func GetComments(UID uint64) data.Comments {
 	comments, err := GetCommentsByPost(UID)
 	if err != nil {
 		return data.Comments{
-			PostID: UID,
+			PostID:   UID,
 			Comments: make([]data.Comment, 0),
 		}
 	}
 	return data.Comments{
-		PostID: UID,
+		PostID:   UID,
 		Comments: comments,
 	}
-	
-}
 
+}
 
 func CreateComment(userID, postID uint64, content string) error {
 	query := `INSERT INTO comments (user_id, post_id, content) VALUES (?, ?, ?)`
 	db := database.GetDB()
-	_, err:= db.Exec(query,userID, postID,content)
+	_, err := db.Exec(query, userID, postID, content)
 	return err
 }
 
-func GetCommentsByPost(postID uint64)([]data.Comment,error){
-	query:= `SELECT id, post_id, user_id, content, created_at 
+func GetCommentsByPost(postID uint64) ([]data.Comment, error) {
+	query := `SELECT id, post_id, user_id, content, created_at 
         FROM comments 
         WHERE post_id = ? 
         ORDER BY created_at ASC`
@@ -40,25 +38,25 @@ func GetCommentsByPost(postID uint64)([]data.Comment,error){
 		return nil, err
 	}
 	defer rows.Close()
-	
+
 	var comments []data.Comment
 
-	for rows.Next(){
+	for rows.Next() {
 		var comment data.Comment
-		 err := rows.Scan(&comment.ID, &comment.PostID, &comment.UserID, &comment.Content, &comment.CreatedAt)
-		 if err !=  nil {
+		err := rows.Scan(&comment.ID, &comment.PostID, &comment.UserID, &comment.Content, &comment.CreatedAt)
+		if err != nil {
 			return nil, err
-		 }
-		 comments = append(comments, comment)
+		}
+		comments = append(comments, comment)
 	}
-	return comments, nil 
+	return comments, nil
 
 }
 
-func DeleteComment (id uint64) error {
-	query:= `DELETE FROM comments WHERE id=?`
-	
+func DeleteComment(id uint64) error {
+	query := `DELETE FROM comments WHERE id=?`
+
 	db := database.GetDB()
-	_, err:= db.Exec(query,id)
+	_, err := db.Exec(query, id)
 	return err
 }
