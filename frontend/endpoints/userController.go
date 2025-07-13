@@ -30,11 +30,12 @@ func CreateUser(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/registration?error=email_exists", http.StatusSeeOther)
 		return
 	}
-	b, _ = queries.UserExistsByName(UserDTO.Email)
+	b, _ = queries.UserExistsByName(UserDTO.Username)
 	if b {
 		http.Redirect(w, r, "/registration?error=username_exists", http.StatusSeeOther)
 		return
 	}
+
 	err = queries.CreateUser(UserDTO.Username, UserDTO.Email, UserDTO.Password)
 
 	if err != nil {

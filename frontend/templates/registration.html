@@ -51,6 +51,11 @@
     <div class="container register-wrapper">
         <div class="register-box">
             <h2>Create Account</h2>
+            {{if .Error}}
+            <div class="error-block">
+                <p>{{.Error}}</p>
+            </div>
+            {{end}}
             <form action="/registration" method="POST">
                 <label for="reg-username">Username</label>
                 <input type="text" name="username" id="reg-username" placeholder="Choose a username" required />
@@ -62,7 +67,8 @@
                 <input type="password" name="password" id="reg-password" placeholder="Create a password" required />
 
                 <label for="confirm-password">Confirm Password</label>
-                <input type="password" name="confirm-password" id="confirm-password" placeholder="Repeat your password" required />
+                <input type="password" name="confirm-password" id="confirm-password" placeholder="Repeat your password"
+                    required />
 
                 <div class="btns">
                     <button type="submit" class="btn-primary">Register</button>

@@ -323,3 +323,14 @@ a .post-card:hover {
 .sidebar ul li :hover {
   color: #3e75a2;
 }
+
+.error-block {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 14px;
+}
