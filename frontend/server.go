@@ -2,6 +2,7 @@ package frontend
 
 import (
 	"errors"
+	"forum/backend/middleware"
 	"forum/frontend/endpoints"
 	"log"
 	"net/http"
@@ -30,7 +31,7 @@ func (server *ForumServer) Run() {
 
 	log.Printf("server running at: http://localhost:%d/", portNumber)
 
-	err := http.ListenAndServe(":"+strconv.Itoa(portNumber), r)
+	err := http.ListenAndServe(":"+strconv.Itoa(portNumber), middleware.RecoveryMiddleware(r))
 
 	if errors.Is(err, http.ErrServerClosed) {
 		log.Println("server closed")
