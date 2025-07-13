@@ -21,6 +21,7 @@ func (server *ForumServer) Run() {
 	r.HandleFunc("/profile", endpoints.GetProfilePage).Methods("GET")
 	r.HandleFunc("/post", endpoints.GetPostPage).Methods("GET")
 	r.HandleFunc("/post_form", endpoints.GetPostFormPage).Methods("GET")
+	r.HandleFunc("/post_form", endpoints.GetPostFormPage).Methods("POST")
 	r.HandleFunc("/login", endpoints.GetLoginPage).Methods("GET")
 	r.HandleFunc("/registration", endpoints.GetRegistrationPage).Methods("GET")
 	r.HandleFunc("/registration", endpoints.CreateUser).Methods("POST")
