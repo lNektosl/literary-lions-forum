@@ -9,12 +9,41 @@ import (
 	"net/http"
 	"os"
 	"strconv"
+
+	"github.com/gorilla/mux"
 )
 
 func GetPostPage(w http.ResponseWriter, r *http.Request) {
-	RenderTemplate(w, "postPage.html", nil)
-}
+	vars := mux.Vars(r)
+	postIDStr := vars["id"]
+	postID, err := strconv.ParseUint(postIDStr, 10, 64)
+	if err != nil {
+		http.Error(w, "Invalid post ID", http.StatusBadRequest)
+		return
+	}
 
+	post, err := queries.GetPostByID(postID)
+	if err != nil {
+		http.Error(w, "post wasn't fount", http.StatusNotFound)
+		return
+	}
+	user, err := queries.GetUserByID(post.UserID)
+	if err != nil {
+		http.Error(w, "user wasn't fount", http.StatusNotFound)
+		return
+	}
+
+	DTO := dto.PostPageDTO{
+		Title:          post.Title,
+		Content:        post.Content,
+		ImgPath:        *post.Img_path,
+		AuthorUsername: user.Username,
+		CreatedAt:      post.CreatedAt.String(),
+	}
+
+	RenderTemplate(w, "postPage.html", DTO)
+
+}
 func GetPostFormPage(w http.ResponseWriter, r *http.Request) {
 	categories, err := queries.GetAllCategories()
 	if err != nil {

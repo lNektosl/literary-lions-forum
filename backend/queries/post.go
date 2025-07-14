@@ -25,15 +25,42 @@ func CreatePost(DTO dto.PostDTO) (uint64, error) {
 	return uint64(id), nil
 }
 
+func GetAllPosts() ([]*data.Post, error) {
+	query := `SELECT id, user_id, title, content, img_path, created_at FROM posts`
+	db := database.GetDB()
+	rows, err := db.Query(query)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var posts []*data.Post
+
+	for rows.Next() {
+		var post data.Post
+		err := rows.Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.Img_path, &post.CreatedAt)
+		if err != nil {
+			return nil, err
+		}
+		posts = append(posts, &post)
+	}
+
+	if err = rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return posts, nil
+}
+
 func GetPostByID(id uint64) (*data.Post, error) {
 	// Get basic post data
-	query := `SELECT id, user_id, title, content, created_at FROM posts WHERE id = ?`
+	query := `SELECT id, user_id, title, content, img_path created_at FROM posts WHERE id = ?`
 
 	db := database.GetDB()
 	row := db.QueryRow(query, id)
 
 	var post data.Post
-	err := row.Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.CreatedAt)
+	err := row.Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.Img_path, &post.CreatedAt)
 	if err != nil {
 		return nil, err
 	}
