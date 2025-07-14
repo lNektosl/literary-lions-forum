@@ -1,0 +1,57 @@
+package queries
+
+import (
+	"crypto/rand"
+	"forum/backend/database"
+	"forum/data"
+	"log"
+	"time"
+
+	"golang.org/x/crypto/bcrypt"
+)
+
+// TODO increase session lifetime after testing.
+var sessionLifetime = 5 * time.Minute
+
+func GenerateNewSession(userID uint64) (session data.Session) {
+	foundNewSession := false
+
+	var newSessionID []byte
+
+	db := database.GetDB()
+
+	for !foundNewSession {
+		unhash := time.Now().String() + rand.Text()
+		if len(unhash) > 72 {
+			unhash = unhash[:72]
+		}
+		newSessionID, _ = bcrypt.GenerateFromPassword([]byte(unhash), 10)
+
+		query := `SELECT 1 FROM sessions WHERE id = ? LIMIT 1`
+		row := db.QueryRow(query, string(newSessionID))
+
+		exists := true
+		var ub int
+		err := row.Scan(&ub)
+		if err != nil {
+			exists = false
+		}
+
+		if !exists {
+			foundNewSession = true
+		}
+	}
+
+	session.ID = string(newSessionID)
+	session.UserID = userID
+	session.CreatedAt = time.Now()
+	session.ExpiresAt = session.CreatedAt.Add(sessionLifetime)
+
+	query := `INSERT INTO sessions(id, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)`
+	_, err := db.Exec(query, session.ID, session.UserID, session.ExpiresAt, session.CreatedAt)
+	if err != nil {
+		log.Printf("Error generating new session: %s.", err.Error())
+	}
+
+	return session
+}

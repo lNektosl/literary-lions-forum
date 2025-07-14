@@ -1,6 +1,6 @@
 package dto
 
-type User struct {
+type RegistrationDTO struct {
 	Username             string
 	Email                string
 	Password             string
