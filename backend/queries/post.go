@@ -54,7 +54,7 @@ func GetAllPosts() ([]*data.Post, error) {
 
 func GetPostByID(id uint64) (*data.Post, error) {
 	// Get basic post data
-	query := `SELECT id, user_id, title, content, img_path created_at FROM posts WHERE id = ?`
+	query := `SELECT id, user_id, title, content, img_path, created_at FROM posts WHERE id = ?`
 
 	db := database.GetDB()
 	row := db.QueryRow(query, id)

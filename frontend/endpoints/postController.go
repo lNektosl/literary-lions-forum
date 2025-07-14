@@ -16,6 +16,7 @@ import (
 func GetPostPage(w http.ResponseWriter, r *http.Request) {
 	vars := mux.Vars(r)
 	postIDStr := vars["id"]
+
 	postID, err := strconv.ParseUint(postIDStr, 10, 64)
 	if err != nil {
 		http.Error(w, "Invalid post ID", http.StatusBadRequest)
@@ -33,12 +34,19 @@ func GetPostPage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	var comments []data.Comment
+	comments, err = queries.GetCommentsByPost(postID)
+	if err != nil {
+		comments = []data.Comment{}
+	}
+
 	DTO := dto.PostPageDTO{
 		Title:          post.Title,
 		Content:        post.Content,
 		ImgPath:        *post.Img_path,
 		AuthorUsername: user.Username,
-		CreatedAt:      post.CreatedAt.String(),
+		CreatedAt:      post.CreatedAt.Format("02 Jan 2006 15:04"),
+		Comments:       comments,
 	}
 
 	RenderTemplate(w, "postPage.html", DTO)
@@ -71,8 +79,9 @@ func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 	file, handler, err := r.FormFile("imageUpload")
 	if err == nil {
 		defer file.Close()
-		savePath = fmt.Sprintf("frontend/static/img/uploads/%s", handler.Filename)
-		dst, err := os.Create(savePath)
+		savePath = fmt.Sprintf("static/img/uploads/%s", handler.Filename)
+		filePath := fmt.Sprintf("frontend/%s", savePath)
+		dst, err := os.Create(filePath)
 		if err != nil {
 			http.Error(w, "Can't save file", http.StatusInternalServerError)
 			return
@@ -117,7 +126,5 @@ func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/", http.StatusSeeOther)
 		return
 	}
-
-	fmt.Println(postID)
-	http.Redirect(w, r, "/", http.StatusSeeOther)
+	http.Redirect(w, r, fmt.Sprintf("/post/%d", postID), http.StatusSeeOther)
 }

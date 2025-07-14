@@ -52,18 +52,20 @@
         <div class="container post-page">
 
             <div class="post-content">
-                <h2 class="post-title">Post Title</h2>
+                <h2 class="post-title">{{.Title}}</h2>
                 <div class="post-meta">
                     <div class="user-meta">
                         <img class="avatar" src="/static/img/pngegg.png" alt="Author avatar">
-                        <span class="post-author">By: <strong>username123</strong></span>
+                        <span class="post-author">By: <strong>{{.AuthorUsername}}</strong></span>
                     </div>
-                    <span class="post-date">July 4, 2025</span>
+                    <span class="post-date">{{.CreatedAt}}</span>
                 </div>
 
                 <div class="post-body">
-                    <img src="/static/img/Lorem-Ipsum.jpg" alt="Post image">
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.</p>
+                    {{if .ImgPath}}
+                    <img src="/{{.ImgPath}}" alt="Post image">
+                    {{end}}
+                    <p>{{.Content}}</p>
                 </div>
             </div>
 
@@ -73,20 +75,20 @@
                     <button type="submit" class="btn-primary">Post Comment</button>
                 </form>
 
+                {{if .Comments}}
+                {{range .Comments}}
                 <div class="comment">
                     <img class="avatar" src="/static/img/pngegg.png" alt="Avatar">
                     <div class="comment-body">
-                        <p><strong>reader01:</strong> Great post, really liked the points you made!</p>
+                        <p><strong>{{.Author}}:</strong> {{.Content}}</p>
                     </div>
                 </div>
-
-                <div class="comment">
-                    <img class="avatar" src="/static/img/pngegg.png" alt="Avatar">
-                    <div class="comment-body">
-                        <p><strong>lionfan:</strong> Couldn’t agree more 🦁</p>
-                    </div>
-                </div>
+                {{end}}
+                {{else}}
+                <p>No comments yet.</p>
+                {{end}}
             </div>
+
 
         </div>
 
