@@ -55,3 +55,28 @@ func GenerateNewSession(userID uint64) (session data.Session) {
 
 	return session
 }
+
+func GetSessionByID(sessionID string) (*data.Session, error) {
+	query := `SELECT user_id, expires_at, created_at FROM users WHERE id = ?`
+	db := database.GetDB()
+	row := db.QueryRow(query, sessionID)
+
+	var newSession data.Session
+	newSession.ID = sessionID
+
+	err := row.Scan(&newSession.UserID, &newSession.ExpiresAt, &newSession.CreatedAt)
+	if err != nil {
+		return nil, err
+	}
+
+	return &newSession, nil
+}
+
+func GetUserIDBySessionID(sessionID string) (uint64, error) {
+	session, err := GetSessionByID(sessionID)
+	if err != nil {
+		return 0, err
+	}
+
+	return session.UserID, nil
+}
