@@ -1,10 +1,13 @@
 package endpoints
 
 import (
+	"fmt"
 	"forum/backend/queries"
 	"forum/data"
 	"forum/data/dto"
+	"io"
 	"net/http"
+	"os"
 )
 
 func GetPostPage(w http.ResponseWriter, r *http.Request) {
@@ -24,38 +27,43 @@ func GetPostFormPage(w http.ResponseWriter, r *http.Request) {
 }
 
 // in need of used uuid
-// func HandlePostForm(w http.ResponseWriter, r *http.Request) {
-// 	err := r.ParseMultipartForm(10 << 20) // 10 MB
-// 	if err != nil {
-// 		http.Error(w, "File too big", http.StatusBadRequest)
-// 		return
-// 	}
+func HandlePostForm(w http.ResponseWriter, r *http.Request) {
+	err := r.ParseMultipartForm(10 << 20) // 10 MB
+	if err != nil {
+		http.Error(w, "File too big", http.StatusBadRequest)
+		return
+	}
 
-// 	category := r.FormValue("category")
-// 	title := r.FormValue("title")
-// 	content := r.FormValue("content")
+	category := r.FormValue("category")
+	title := r.FormValue("title")
+	content := r.FormValue("content")
 
-// 	file, handler, err := r.FormFile("imageUpload")
-// 	if err != nil {
-// 		http.Error(w, "Failed to get file", http.StatusBadRequest)
-// 		return
-// 	}
-// 	defer file.Close()
+	file, handler, err := r.FormFile("imageUpload")
+	if err != nil {
+		http.Error(w, "Failed to get file", http.StatusBadRequest)
+		return
+	}
+	defer file.Close()
 
-// 	// Create file in static/uploads
-// 	savePath := fmt.Sprintf("static/uploads/%s", handler.Filename)
-// 	dst, err := os.Create(savePath)
-// 	if err != nil {
-// 		http.Error(w, "Failed to save file", http.StatusInternalServerError)
-// 		return
-// 	}
-// 	defer dst.Close()
+	// Create file in static/uploads
+	savePath := fmt.Sprintf("static/uploads/%s", handler.Filename)
+	dst, err := os.Create(savePath)
+	if err != nil {
+		http.Error(w, "Failed to save file", http.StatusInternalServerError)
+		return
+	}
+	defer dst.Close()
 
-// 	_, err = io.Copy(dst, file)
-// 	if err != nil {
-// 		http.Error(w, "Failed to write file", http.StatusInternalServerError)
-// 		return
-// 	}
+	_, err = io.Copy(dst, file)
+	if err != nil {
+		http.Error(w, "Failed to write file", http.StatusInternalServerError)
+		return
+	}
 
-// 	http.Redirect(w, r, "/", http.StatusSeeOther)
-// }
+	DTO := dto.PostDTO{
+		User_id: ,
+		
+	}
+
+	http.Redirect(w, r, "/", http.StatusSeeOther)
+}

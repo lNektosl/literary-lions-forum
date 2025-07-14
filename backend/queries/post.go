@@ -3,13 +3,24 @@ package queries
 import (
 	"forum/backend/database"
 	"forum/data"
+	"forum/data/dto"
 )
 
-func CreatePost(userID uint64, title, content string) error {
-	query := `INSERT INTO posts (user_id, title, content) VALUES (?, ?, ?)`
+func CreatePost(DTO dto.PostDTO) (int64, error) {
+	query := `INSERT INTO posts (user_id, title, content, img_path) VALUES (?, ?, ?, ?)`
 	db := database.GetDB()
-	_, err := db.Exec(query, userID, title, content)
-	return err
+
+	result, err := db.Exec(query, DTO.User_id, DTO.Title, DTO.Content, DTO.Img_path)
+	if err != nil {
+		return 0, err
+	}
+
+	id, err := result.LastInsertId()
+	if err != nil {
+		return 0, err
+	}
+
+	return id, nil
 }
 
 func GetPostByID(id uint64) (*data.Post, error) {
