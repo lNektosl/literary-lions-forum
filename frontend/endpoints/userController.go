@@ -6,6 +6,7 @@ import (
 	"net/http"
 )
 
+// TODO Error 500 handler
 func CreateUser(w http.ResponseWriter, r *http.Request) {
 	err := r.ParseForm()
 	if err != nil {

@@ -1,5 +1,8 @@
 package dto
 
-type PostFormDTO struct {
-	JS bool
+import "forum/data"
+
+type PostFormPageDTO struct {
+	JS         bool
+	Categories []data.Category
 }
