@@ -6,7 +6,7 @@ import (
 	"forum/data/dto"
 )
 
-func CreatePost(DTO dto.PostDTO) (int64, error) {
+func CreatePost(DTO dto.PostDTO) (uint64, error) {
 	query := `INSERT INTO posts (user_id, title, content, img_path) VALUES (?, ?, ?, ?)`
 	db := database.GetDB()
 
@@ -20,7 +20,9 @@ func CreatePost(DTO dto.PostDTO) (int64, error) {
 		return 0, err
 	}
 
-	return id, nil
+	AddCategoryToPost(uint64(id), DTO.CategoriesID)
+
+	return uint64(id), nil
 }
 
 func GetPostByID(id uint64) (*data.Post, error) {

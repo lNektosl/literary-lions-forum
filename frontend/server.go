@@ -21,7 +21,7 @@ func (server *ForumServer) Run() {
 	r.HandleFunc("/profile", endpoints.GetProfilePage).Methods("GET")
 	r.HandleFunc("/post", endpoints.GetPostPage).Methods("GET")
 	r.HandleFunc("/post_form", endpoints.GetPostFormPage).Methods("GET")
-	r.HandleFunc("/post_form", endpoints.GetPostFormPage).Methods("POST")
+	r.HandleFunc("/post_form", endpoints.HandlePostForm).Methods("POST")
 	r.HandleFunc("/login", endpoints.GetLoginPage).Methods("GET")
 	r.HandleFunc("/login", endpoints.LogIn).Methods("POST")
 	r.HandleFunc("/registration", endpoints.GetRegistrationPage).Methods("GET")

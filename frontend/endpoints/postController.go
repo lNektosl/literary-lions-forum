@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"strconv"
 )
 
 func GetPostPage(w http.ResponseWriter, r *http.Request) {
@@ -26,7 +27,6 @@ func GetPostFormPage(w http.ResponseWriter, r *http.Request) {
 	RenderTemplate(w, "postForm.html", d)
 }
 
-// in need of used uuid
 func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 	err := r.ParseMultipartForm(10 << 20) // 10 MB
 	if err != nil {
@@ -38,32 +38,57 @@ func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 	title := r.FormValue("title")
 	content := r.FormValue("content")
 
+	var savePath string
 	file, handler, err := r.FormFile("imageUpload")
+	if err == nil {
+		defer file.Close()
+		savePath = fmt.Sprintf("frontend/static/img/uploads/%s", handler.Filename)
+		dst, err := os.Create(savePath)
+		if err != nil {
+			http.Error(w, "Can't save file", http.StatusInternalServerError)
+			return
+		}
+		defer dst.Close()
+		_, err = io.Copy(dst, file)
+		if err != nil {
+			http.Error(w, "Error writing file", http.StatusInternalServerError)
+			return
+		}
+	} else {
+		savePath = ""
+	}
+
+	UserID, err := GetUserIDFromCookie(r)
+
 	if err != nil {
-		http.Error(w, "Failed to get file", http.StatusBadRequest)
+		http.Redirect(w, r, "/login", http.StatusSeeOther)
 		return
 	}
-	defer file.Close()
 
-	// Create file in static/uploads
-	savePath := fmt.Sprintf("static/uploads/%s", handler.Filename)
-	dst, err := os.Create(savePath)
-	if err != nil {
-		http.Error(w, "Failed to save file", http.StatusInternalServerError)
-		return
-	}
-	defer dst.Close()
+	ID, err := strconv.ParseUint(category, 10, 64)
 
-	_, err = io.Copy(dst, file)
 	if err != nil {
-		http.Error(w, "Failed to write file", http.StatusInternalServerError)
+		http.Error(w, "Catergory wasn't found", http.StatusInternalServerError)
+		http.Redirect(w, r, "/", http.StatusSeeOther)
 		return
 	}
 
 	DTO := dto.PostDTO{
-		User_id: ,
-		
+		User_id:      UserID,
+		Title:        title,
+		Content:      content,
+		Img_path:     &savePath,
+		CategoriesID: ID,
 	}
 
+	postID, err := queries.CreatePost(DTO)
+
+	if err != nil {
+		http.Error(w, "Post creation Error", http.StatusInternalServerError)
+		http.Redirect(w, r, "/", http.StatusSeeOther)
+		return
+	}
+
+	fmt.Println(postID)
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
