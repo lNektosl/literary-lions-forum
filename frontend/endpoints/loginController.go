@@ -2,6 +2,7 @@ package endpoints
 
 import (
 	"forum/backend/queries"
+	"forum/data"
 	"forum/data/dto"
 	"log"
 	"net/http"
@@ -39,4 +40,22 @@ func LogIn(w http.ResponseWriter, r *http.Request) {
 	http.SetCookie(w, &sessionCookie)
 
 	http.Redirect(w, r, "/", http.StatusSeeOther)
+}
+
+func GetUserIDFromCookie(r *http.Request) (uint64, error) {
+	session, err := GetSessionFromCookie(r)
+	if err != nil {
+		return 0, err
+	}
+
+	return session.UserID, nil
+}
+
+func GetSessionFromCookie(r *http.Request) (*data.Session, error) {
+	cookie, err := r.Cookie("session_id")
+	if err != nil {
+		return nil, err
+	}
+
+	return queries.GetSessionByID(cookie.Value)
 }
