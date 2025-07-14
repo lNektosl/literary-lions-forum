@@ -5,6 +5,7 @@ import (
 	"errors"
 	"forum/backend/database"
 	"forum/data"
+	"forum/data/dto"
 	"net/mail"
 
 	"golang.org/x/crypto/bcrypt"
@@ -23,13 +24,13 @@ func hashPassword(password string) (string, error) {
 	return string(hashedBytes), nil
 }
 
-func CreateUser(username, email, password string) error {
+func CreateUser(registrationDTO dto.RegistrationDTO) error {
 	// 1. Validate email format
-	if !isValidEmail(email) {
+	if !isValidEmail(registrationDTO.Email) {
 		return errors.New("invalid email format")
 	}
 	// 2. Hash the password
-	passwordHash, err := hashPassword(password)
+	passwordHash, err := hashPassword(registrationDTO.Password)
 	if err != nil {
 		return err
 	}
@@ -37,7 +38,7 @@ func CreateUser(username, email, password string) error {
 	// 3. Insert into database
 	query := `INSERT INTO users(username, email, password_hash) VALUES (?, ?, ?)`
 	db := database.GetDB()
-	_, err = db.Exec(query, username, email, passwordHash)
+	_, err = db.Exec(query, registrationDTO.Username, registrationDTO.Email, passwordHash)
 
 	return err
 }
@@ -56,7 +57,7 @@ func GetUserByID(id uint64) (*data.User, error) {
 	return &user, nil
 }
 
-func CheckUserPassword(username, password string) (*data.User, error) {
+func checkUserPassword(username, password string) (*data.User, error) {
 	user, err := GetUserByUsername(username)
 	if err != nil {
 		return nil, err

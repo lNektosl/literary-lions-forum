@@ -23,6 +23,7 @@ func (server *ForumServer) Run() {
 	r.HandleFunc("/post_form", endpoints.GetPostFormPage).Methods("GET")
 	r.HandleFunc("/post_form", endpoints.GetPostFormPage).Methods("POST")
 	r.HandleFunc("/login", endpoints.GetLoginPage).Methods("GET")
+	r.HandleFunc("/login", endpoints.LogIn).Methods("POST")
 	r.HandleFunc("/registration", endpoints.GetRegistrationPage).Methods("GET")
 	r.HandleFunc("/registration", endpoints.CreateUser).Methods("POST")
 
