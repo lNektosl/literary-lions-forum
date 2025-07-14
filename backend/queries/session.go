@@ -57,7 +57,7 @@ func GenerateNewSession(userID uint64) (session data.Session) {
 }
 
 func GetSessionByID(sessionID string) (*data.Session, error) {
-	query := `SELECT user_id, expires_at, created_at FROM users WHERE id = ?`
+	query := `SELECT user_id, expires_at, created_at FROM sessions WHERE id = ?`
 	db := database.GetDB()
 	row := db.QueryRow(query, sessionID)
 
