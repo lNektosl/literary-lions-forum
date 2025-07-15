@@ -10,8 +10,7 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
-// TODO increase session lifetime after testing.
-var sessionLifetime = 5 * time.Minute
+var sessionLifetime = 30 * time.Minute
 
 func GenerateNewSession(userID uint64) (session data.Session) {
 	foundNewSession := false
