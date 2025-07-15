@@ -5,6 +5,7 @@ import (
 	"forum/backend/queries"
 	"forum/data"
 	"forum/data/dto"
+	"forum/frontend/errors"
 	"io"
 	"net/http"
 	"os"
@@ -19,18 +20,18 @@ func GetPostPage(w http.ResponseWriter, r *http.Request) {
 
 	postID, err := strconv.ParseUint(postIDStr, 10, 64)
 	if err != nil {
-		http.Error(w, "Invalid post ID", http.StatusBadRequest)
+		errors.Handle400(w,r,"Invalid post ID")
 		return
 	}
 
 	post, err := queries.GetPostByID(postID)
 	if err != nil {
-		http.Error(w, "post wasn't fount", http.StatusNotFound)
+		errors.HandleDatabaseError(w,r,err)
 		return
 	}
 	user, err := queries.GetUserByID(post.UserID)
 	if err != nil {
-		http.Error(w, "user wasn't fount", http.StatusNotFound)
+		errors.HandleDatabaseError(w,r, err)
 		return
 	}
 
@@ -55,7 +56,8 @@ func GetPostPage(w http.ResponseWriter, r *http.Request) {
 func GetPostFormPage(w http.ResponseWriter, r *http.Request) {
 	categories, err := queries.GetAllCategories()
 	if err != nil {
-		panic(1)
+		errors.Handle500(w,r,err)
+		return
 	}
 	d := dto.PostFormPageDTO{
 		Categories: categories,
@@ -67,7 +69,7 @@ func GetPostFormPage(w http.ResponseWriter, r *http.Request) {
 func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 	err := r.ParseMultipartForm(10 << 20) // 10 MB
 	if err != nil {
-		http.Error(w, "File too big", http.StatusBadRequest)
+		errors.Handle400(w,r, "File too large (max 10MB)")
 		return
 	}
 
@@ -83,13 +85,13 @@ func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 		filePath := fmt.Sprintf("frontend/%s", savePath)
 		dst, err := os.Create(filePath)
 		if err != nil {
-			http.Error(w, "Can't save file", http.StatusInternalServerError)
+			errors.Handle500(w,r,err)
 			return
 		}
 		defer dst.Close()
 		_, err = io.Copy(dst, file)
 		if err != nil {
-			http.Error(w, "Error writing file", http.StatusInternalServerError)
+			errors.Handle500(w,r,err)
 			return
 		}
 	} else {
@@ -99,15 +101,15 @@ func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 	UserID, err := GetUserIDFromCookie(r)
 
 	if err != nil {
-		http.Redirect(w, r, "/login", http.StatusSeeOther)
+		errors.HandleAuthError(w,r, "Please login to create posts")
 		return
 	}
 
 	ID, err := strconv.ParseUint(category, 10, 64)
 
 	if err != nil {
-		http.Error(w, "Catergory wasn't found", http.StatusInternalServerError)
-		http.Redirect(w, r, "/", http.StatusSeeOther)
+		errors.Handle400(w,r, "Invalid category selected")
+		
 		return
 	}
 
@@ -122,8 +124,7 @@ func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 	postID, err := queries.CreatePost(DTO)
 
 	if err != nil {
-		http.Error(w, "Post creation Error", http.StatusInternalServerError)
-		http.Redirect(w, r, "/", http.StatusSeeOther)
+		errors.Handle500(w,r,err)
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/post/%d", postID), http.StatusSeeOther)
