@@ -21,11 +21,18 @@
             </a>
         </div>
     </header>
-    <!-- Naviagtion -->
+   <!-- Naviagtion -->
     <div class="nav-menu">
         <div class="nav-container flex-container container">
             <a href="/" class="nav-link">Home</a>
-            <a href="/" class="nav-link">Topics</a>
+            <div class="nav-link dropdown">
+                <a href="#" class="white">Categories</a>
+                <ul class="dropdown-content">
+                    {{range .Categories}}
+                    <li><a href="/category/{{.ID}}">{{.Name}}</a></li>
+                    {{end}}
+                </ul>
+            </div>
             <a href="/login" class="nav-link">Registration/Login</a>
             <a href="/profile" class="nav-link">Profile</a>
         </div>
@@ -40,13 +47,21 @@
             <h3>Sections</h3>
             <ul>
                 <li><a href="/">Main</a></li>
-                <li><a href="#">Themes</a></li>
+                <li class="dropdown">
+                    <a href="#">Categories</a>
+                    <ul class="dropdown-content">
+                        {{range .Categories}}
+                        <li><a href="/category/{{.ID}}">{{.Name}}</a></li>
+                        {{end}}
+                    </ul>
+                </li>
                 <li><a href="/profile">Profile</a></li>
-                <li><a href="#">Settings</a></li>
+                <li><a href="/post_form">Create post</a></li>
             </ul>
         </nav>
     </aside>
     <div class="overlay"></div>
+
 
 
 

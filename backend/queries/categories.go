@@ -61,44 +61,36 @@ func AddCategoryToPost(postID, categoryID uint64) error {
 }
 
 func GetPostsByCategory(categoryID uint64) ([]data.Post, error) {
-	// This SQL joins posts with post_categories table
-	// It finds all posts that are linked to the specified category
 	query := `
-        SELECT p.id, p.user_id, p.title, p.content, p.created_at,0 as likes, 0 as dislikes
+        SELECT p.id, p.user_id, p.title, p.content, p.created_at, p.img_path
         FROM posts p
         JOIN post_categories pc ON p.id = pc.post_id
         WHERE pc.category_id = ?
         ORDER BY p.created_at DESC
     `
 
-	// Get database connection
 	db := database.GetDB()
-
-	// Execute query with the category ID
 	rows, err := db.Query(query, categoryID)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 
-	// Create empty slice to store posts
 	var posts []data.Post
 
-	// Loop through each post returned
 	for rows.Next() {
 		var post data.Post
-
-		// Copy data from database row into our struct
-		err := rows.Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.CreatedAt, &post.Likes, &post.Dislikes)
+		err := rows.Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.CreatedAt, &post.Img_path)
 		if err != nil {
 			return nil, err
 		}
-
-		// Add this post to our slice
 		posts = append(posts, post)
 	}
 
-	// Return all posts we found
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
 	return posts, nil
 }
 

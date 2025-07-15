@@ -2,6 +2,7 @@ package endpoints
 
 import (
 	"forum/backend/queries"
+	"forum/data"
 	"forum/data/dto"
 	"net/http"
 )
@@ -22,8 +23,13 @@ func GetRootPage(w http.ResponseWriter, r *http.Request) {
 		}
 		DTOPosts = append(DTOPosts, postView)
 	}
+	categories, err := queries.GetAllCategories()
+	if err != nil {
+		categories = []data.Category{}
+	}
 	DTO := dto.MainPageDTO{
-		Posts: DTOPosts,
+		Posts:      DTOPosts,
+		Categories: categories,
 	}
 	RenderTemplate(w, "index.html", DTO)
 }
