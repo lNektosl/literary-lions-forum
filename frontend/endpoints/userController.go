@@ -3,15 +3,16 @@ package endpoints
 import (
 	"forum/backend/queries"
 	"forum/data/dto"
+	"forum/frontend/errors"
 	"log"
 	"net/http"
 )
 
-// TODO Error 500 handler
+
 func CreateUser(w http.ResponseWriter, r *http.Request) {
 	err := r.ParseForm()
 	if err != nil {
-		http.Error(w, "Invalid registration details", http.StatusBadRequest)
+		errors.Handle400(w,r, "Invalid registration details")
 		return
 	}
 
@@ -23,25 +24,25 @@ func CreateUser(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if registrationDTO.Password != registrationDTO.PasswordConformation {
-		http.Redirect(w, r, "/registration?error=password_mismatch", http.StatusSeeOther)
+		errors.Handle400(w,r, "Passwords do not match")
 		return
 	}
 	userExists, _ := queries.UserExistsByEmail(registrationDTO.Email)
 
 	if userExists {
-		http.Redirect(w, r, "/registration?error=email_exists", http.StatusSeeOther)
+		errors.Handle400(w,r, "An account with this email already exists")
 		return
 	}
 	userExists, _ = queries.UserExistsByName(registrationDTO.Username)
 	if userExists {
-		http.Redirect(w, r, "/registration?error=username_exists", http.StatusSeeOther)
+		errors.Handle400(w,r, "This username is already taken")
 		return
 	}
 
 	err = queries.CreateUser(registrationDTO)
 
 	if err != nil {
-		http.Error(w, "Invalid registration data", http.StatusBadRequest)
+		errors.Handle500(w,r, err)
 		return
 	}
 

@@ -13,6 +13,7 @@ var errorMap = map[string]error{
 }
 
 func GetProfilePage(w http.ResponseWriter, r *http.Request) {
+	
 	RenderTemplate(w, "profile.html", nil)
 }
 
