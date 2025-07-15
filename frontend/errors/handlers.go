@@ -59,7 +59,7 @@ func Handle401(w http.ResponseWriter, r *http.Request) {
     <p>You need to be logged in to access this page.</p>
     <div class="actions">
         <a href="/login" class="login-btn">Login</a>
-        <a href="/register" class="login-btn">Register</a>
+        <a href="/registration" class="login-btn">Register</a>
         <a href="/" class="home-btn">Go Home</a>
     </div>
 </body>
@@ -192,7 +192,7 @@ func HandleAuthError(w http.ResponseWriter, r *http.Request, message string) {
         <p>Please log in to continue.</p>
         <div class="actions">
             <a href="/login" class="login-btn">Login</a>
-            <a href="/register" class="login-btn">Register</a>
+            <a href="/registration" class="login-btn">Register</a>
             <a href="/" class="home-btn">Go Home</a>
         </div>
     </body>
