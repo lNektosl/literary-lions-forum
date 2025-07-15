@@ -31,12 +31,12 @@ func Handle404(w http.ResponseWriter, r *http.Request) {
 </body>
 </html>`
 
-w.Write([]byte(htmlContent))
+	w.Write([]byte(htmlContent))
 }
 
-func Handle401(w http.ResponseWriter, r *http.Request){
+func Handle401(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusUnauthorized)
-	log.Printf("401 - Unauthorized access attempt: %s",r.URL.Path)
+	log.Printf("401 - Unauthorized access attempt: %s", r.URL.Path)
 
 	w.Header().Set("Content-Type", "text/html")
 
@@ -65,14 +65,14 @@ func Handle401(w http.ResponseWriter, r *http.Request){
 </body>
 </html>`
 
-w.Write([]byte(htmlContent))
+	w.Write([]byte(htmlContent))
 }
 
-func Handle400(w http.ResponseWriter, r *http.Request, message string){
+func Handle400(w http.ResponseWriter, r *http.Request, message string) {
 	w.WriteHeader(http.StatusBadRequest)
 
 	log.Printf("400 - Bad request: %s - %s", r.URL.Path, message)
-	
+
 	w.Header().Set("Content-Type", "text/html")
 
 	htmlContent := `
@@ -95,18 +95,17 @@ func Handle400(w http.ResponseWriter, r *http.Request, message string){
     </div>
     <p>Please check your input and try again.</p>
     <div class="actions">
-        <a href="javascript:history.back()">Go Back</a>
         <a href="/">Go Home</a>
     </div>
 </body>
 </html>`
-w.Write([]byte(htmlContent))
+	w.Write([]byte(htmlContent))
 }
 
 func Handle500(w http.ResponseWriter, r *http.Request, err error) {
 	w.WriteHeader(http.StatusInternalServerError)
-	
-	log.Printf("500 - Internal server error: %s - Error:%v", r.URL.Path,err)
+
+	log.Printf("500 - Internal server error: %s - Error:%v", r.URL.Path, err)
 
 	w.Header().Set("Content-Type", "text/html")
 
@@ -132,7 +131,6 @@ func Handle500(w http.ResponseWriter, r *http.Request, err error) {
         <p>Please try again in a few minutes.</p>
     </div>
     <div class="actions">
-        <a href="javascript:history.back()">Go Back</a>
         <a href="/">Go Home</a>
         <a href="/contact">Report Issue</a>
     </div>
@@ -141,37 +139,37 @@ func Handle500(w http.ResponseWriter, r *http.Request, err error) {
     </div>
 </body>
 </html>`
-w.Write([]byte(htmlContent))
+	w.Write([]byte(htmlContent))
 }
 
 func SendJSONError(w http.ResponseWriter, statusCode int, message string) {
-w.Header().Set("Content-Type", "application/json")
-w.WriteHeader(statusCode)
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(statusCode)
 
-// JSON Response
-jsonResponse := `{"error": "` + message + `", "status": ` + fmt.Sprintf("%d", statusCode) + `}`
+	// JSON Response
+	jsonResponse := `{"error": "` + message + `", "status": ` + fmt.Sprintf("%d", statusCode) + `}`
 
-w.Write([]byte(jsonResponse))
+	w.Write([]byte(jsonResponse))
 }
 
 func HandleDatabaseError(w http.ResponseWriter, r *http.Request, err error) {
-if err == sql.ErrNoRows {
-// Not found in database = 404
-Handle404(w, r)
-} else {
-	// other database error = 500
-	Handle500(w, r, err)
-}
+	if err == sql.ErrNoRows {
+		// Not found in database = 404
+		Handle404(w, r)
+	} else {
+		// other database error = 500
+		Handle500(w, r, err)
+	}
 }
 
 func HandleAuthError(w http.ResponseWriter, r *http.Request, message string) {
 
-w.WriteHeader(http.StatusUnauthorized)
-log.Printf("401 - Auth error: %s - %s", r.URL.Path, message)
+	w.WriteHeader(http.StatusUnauthorized)
+	log.Printf("401 - Auth error: %s - %s", r.URL.Path, message)
 
-w.Header().Set("Content-Type", "text/html")
+	w.Header().Set("Content-Type", "text/html")
 
-htmlContent := `
+	htmlContent := `
 <!DOCTYPE html>
     <html>
     <head>
@@ -201,7 +199,3 @@ htmlContent := `
     </html>`
 	w.Write([]byte(htmlContent))
 }
-
-
-
-
