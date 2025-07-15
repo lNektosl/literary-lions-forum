@@ -26,7 +26,7 @@
         <div class="nav-container flex-container container">
             <a href="/" class="nav-link">Home</a>
             <a href="/" class="nav-link">Topics</a>
-            <a href="/login" class="nav-link">Registartion/Login</a>
+            <a href="/login" class="nav-link">Registration/Login</a>
             <a href="/profile" class="nav-link">Profile</a>
         </div>
     </div>
@@ -58,7 +58,7 @@
             <form action="/post_form" enctype="multipart/form-data" method="POST" id="postForm">
                 <label for="category">Category</label>
                 <select id="category" name="category" required>
-                    
+
                     <option value="">Select category</option>
                     {{range .Categories}}
                     <option value="{{.ID}}">{{.Name}}</option>
