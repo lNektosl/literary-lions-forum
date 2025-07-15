@@ -81,8 +81,8 @@
             </div>
 
             <div class="comments-section">
-                <form class="comment-form">
-                    <textarea id="new-comment" placeholder="Write something..." required></textarea>
+                <form class="comment-form" method="post" action="/post/{{.ID}}">
+                    <textarea id="new-comment" name="comment" placeholder="Write something..." required ></textarea>
                     <button type="submit" class="btn-primary">Post Comment</button>
                 </form>
 

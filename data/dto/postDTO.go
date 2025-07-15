@@ -18,7 +18,7 @@ type PostPageDTO struct {
 	CreatedAt      string
 	Content        string
 	ImgPath        string
-	Comments       []data.Comment
+	Comments       []CommentDTO
 	Likes          uint64
 	Dislikes       uint64
 }

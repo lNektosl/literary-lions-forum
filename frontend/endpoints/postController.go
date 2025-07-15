@@ -20,18 +20,18 @@ func GetPostPage(w http.ResponseWriter, r *http.Request) {
 
 	postID, err := strconv.ParseUint(postIDStr, 10, 64)
 	if err != nil {
-		errors.Handle400(w,r,"Invalid post ID")
+		errors.Handle400(w, r, "Invalid post ID")
 		return
 	}
 
 	post, err := queries.GetPostByID(postID)
 	if err != nil {
-		errors.HandleDatabaseError(w,r,err)
+		errors.HandleDatabaseError(w, r, err)
 		return
 	}
 	user, err := queries.GetUserByID(post.UserID)
 	if err != nil {
-		errors.HandleDatabaseError(w,r, err)
+		errors.HandleDatabaseError(w, r, err)
 		return
 	}
 
@@ -39,6 +39,19 @@ func GetPostPage(w http.ResponseWriter, r *http.Request) {
 	comments, err = queries.GetCommentsByPost(postID)
 	if err != nil {
 		comments = []data.Comment{}
+	}
+	var commentsDTO []dto.CommentDTO
+	for _, c := range comments {
+		commentAuthor, err := queries.GetUserByID(c.UserID)
+		if err != nil {
+			errors.HandleDatabaseError(w, r, err)
+			return
+		}
+		commentDTO := dto.CommentDTO{
+			Author:  commentAuthor.Username,
+			Content: c.Content,
+		}
+		commentsDTO = append(commentsDTO, commentDTO)
 	}
 
 	DTO := dto.PostPageDTO{
@@ -48,7 +61,7 @@ func GetPostPage(w http.ResponseWriter, r *http.Request) {
 		ImgPath:        *post.Img_path,
 		AuthorUsername: user.Username,
 		CreatedAt:      post.CreatedAt.Format("02 Jan 2006 15:04"),
-		Comments:       comments,
+		Comments:       commentsDTO,
 		Likes:          post.Likes,
 		Dislikes:       post.Dislikes,
 	}
@@ -59,7 +72,7 @@ func GetPostPage(w http.ResponseWriter, r *http.Request) {
 func GetPostFormPage(w http.ResponseWriter, r *http.Request) {
 	categories, err := queries.GetAllCategories()
 	if err != nil {
-		errors.Handle500(w,r,err)
+		errors.Handle500(w, r, err)
 		return
 	}
 	d := dto.PostFormPageDTO{
@@ -72,7 +85,7 @@ func GetPostFormPage(w http.ResponseWriter, r *http.Request) {
 func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 	err := r.ParseMultipartForm(10 << 20) // 10 MB
 	if err != nil {
-		errors.Handle400(w,r, "File too large (max 10MB)")
+		errors.Handle400(w, r, "File too large (max 10MB)")
 		return
 	}
 
@@ -88,13 +101,13 @@ func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 		filePath := fmt.Sprintf("frontend/%s", savePath)
 		dst, err := os.Create(filePath)
 		if err != nil {
-			errors.Handle500(w,r,err)
+			errors.Handle500(w, r, err)
 			return
 		}
 		defer dst.Close()
 		_, err = io.Copy(dst, file)
 		if err != nil {
-			errors.Handle500(w,r,err)
+			errors.Handle500(w, r, err)
 			return
 		}
 	} else {
@@ -104,15 +117,15 @@ func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 	UserID, err := GetUserIDFromCookie(r)
 
 	if err != nil {
-		errors.HandleAuthError(w,r, "Please login to create posts")
+		errors.HandleAuthError(w, r, "Please login to create posts")
 		return
 	}
 
 	ID, err := strconv.ParseUint(category, 10, 64)
 
 	if err != nil {
-		errors.Handle400(w,r, "Invalid category selected")
-		
+		errors.Handle400(w, r, "Invalid category selected")
+
 		return
 	}
 
@@ -127,7 +140,7 @@ func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 	postID, err := queries.CreatePost(DTO)
 
 	if err != nil {
-		errors.Handle500(w,r,err)
+		errors.Handle500(w, r, err)
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/post/%d", postID), http.StatusSeeOther)

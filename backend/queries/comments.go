@@ -20,10 +20,10 @@ func GetComments(UID uint64) data.Comments {
 
 }
 
-func CreateComment(userID, postID uint64, content string) error {
+func CreateComment(comment data.Comment) error {
 	query := `INSERT INTO comments (user_id, post_id, content) VALUES (?, ?, ?)`
 	db := database.GetDB()
-	_, err := db.Exec(query, userID, postID, content)
+	_, err := db.Exec(query, comment.UserID, comment.PostID, comment.Content)
 	return err
 }
 

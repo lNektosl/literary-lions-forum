@@ -21,6 +21,7 @@ func (server *ForumServer) Run() {
 	r.HandleFunc("/profile", endpoints.GetProfilePage).Methods("GET")
 	r.HandleFunc("/post/{id:[0-9]+}", endpoints.GetPostPage).Methods("GET")
 	r.HandleFunc("/post/{id:[0-9]+}/like", endpoints.UpdatePostLike).Methods("POST")
+	r.HandleFunc("/post/{id:[0-9]+}", endpoints.AddComment).Methods("POST")
 	r.HandleFunc("/post_form", endpoints.GetPostFormPage).Methods("GET")
 	r.HandleFunc("/post_form", endpoints.HandlePostForm).Methods("POST")
 	r.HandleFunc("/login", endpoints.GetLoginPage).Methods("GET")
