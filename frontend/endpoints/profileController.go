@@ -50,20 +50,20 @@ func GetProfilePage(w http.ResponseWriter, r *http.Request) {
 	DTO := dto.UserPageDTO{
 		Username:     user.Username,
 		Email:        user.Email,
-		Data:         user.CreatedAt.Format("02 Jan 2006 15:04"),
+		Date:         user.CreatedAt.Format("02 Jan 2006 15:04"),
 		CreatedPosts: createdPostsDTO,
 		LikedPosts:   likedPostsDTO,
 	}
-	RenderTemplate(w, "profile.html", DTO)
+	RenderTemplate(w, r, "profile.html", DTO)
 }
 
 func GetLoginPage(w http.ResponseWriter, r *http.Request) {
-	RenderTemplate(w, "login.html", nil)
+	RenderTemplate(w, r, "login.html", nil)
 }
 
 func GetRegistrationPage(w http.ResponseWriter, r *http.Request) {
 	errorData := dto.ErrorDTO{
 		Error: errorMap[r.URL.Query().Get("error")],
 	}
-	RenderTemplate(w, "registration.html", errorData)
+	RenderTemplate(w, r, "registration.html", errorData)
 }

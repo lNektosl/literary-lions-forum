@@ -66,7 +66,7 @@ func GetPostPage(w http.ResponseWriter, r *http.Request) {
 		Dislikes:       post.Dislikes,
 	}
 
-	RenderTemplate(w, "postPage.html", DTO)
+	RenderTemplate(w, r, "postPage.html", DTO)
 
 }
 func GetPostFormPage(w http.ResponseWriter, r *http.Request) {
@@ -79,7 +79,7 @@ func GetPostFormPage(w http.ResponseWriter, r *http.Request) {
 		Categories: categories,
 		JS:         data.IsJSFeatureEnabled(),
 	}
-	RenderTemplate(w, "postForm.html", d)
+	RenderTemplate(w, r, "postForm.html", d)
 }
 
 func HandlePostForm(w http.ResponseWriter, r *http.Request) {

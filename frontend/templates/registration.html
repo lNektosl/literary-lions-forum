@@ -65,9 +65,9 @@
     <div class="container register-wrapper">
         <div class="register-box">
             <h2>Create Account</h2>
-            {{if .Error}}
+            {{if .Data.Error}}
             <div class="error-block">
-                <p>{{.Error}}</p>
+                <p>{{.Data.Error}}</p>
             </div>
             {{end}}
             <form action="/registration" method="POST">

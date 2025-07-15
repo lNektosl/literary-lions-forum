@@ -67,16 +67,16 @@
         <div class="profile-box">
             <div class="profile-header">
                 <img src="/static/img/pngegg.png" alt="User Avatar" class="avatar">
-                <h2>{{.Username}}</h2>
+                <h2>{{.Data.Username}}</h2>
             </div>
 
-            <div class="profile-field"><strong>Email:</strong> {{.Email}}</div>
-            <div class="profile-field"><strong>Registered:</strong> {{.Data}}</div>
+            <div class="profile-field"><strong>Email:</strong> {{.Data.Email}}</div>
+            <div class="profile-field"><strong>Registered:</strong> {{.Data.Date}}</div>
 
             <div class="profile-section">
                 <h3>Created Posts</h3>
                 <ul class="post-list">
-                    {{range .CreatedPosts}}
+                    {{range .Data.CreatedPosts}}
                     <li><a href="/post/{{.ID}}">{{.Title}}</a></li>
                     {{end}}
                 </ul>
@@ -85,7 +85,7 @@
             <div class="profile-section">
                 <h3>Liked Posts</h3>
                 <ul class="post-list">
-                    {{range .LikedPosts}}
+                    {{range .Data.LikedPosts}}
                     <li><a href="/post/{{.ID}}">{{.Title}}</a></li>
                     {{end}}
                 </ul>

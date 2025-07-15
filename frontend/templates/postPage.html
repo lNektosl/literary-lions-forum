@@ -67,42 +67,42 @@
         <div class="container post-page">
 
             <div class="post-content">
-                <h2 class="post-title">{{.Title}}</h2>
+                <h2 class="post-title">{{.Data.Title}}</h2>
                 <div class="post-meta">
                     <div class="user-meta">
                         <img class="avatar" src="/static/img/pngegg.png" alt="Author avatar">
-                        <span class="post-author">By: <strong>{{.AuthorUsername}}</strong></span>
+                        <span class="post-author">By: <strong>{{.Data.AuthorUsername}}</strong></span>
                     </div>
-                    <span class="post-date">{{.CreatedAt}}</span>
+                    <span class="post-date">{{.Data.CreatedAt}}</span>
                 </div>
 
                 <div class="post-body">
-                    {{if .ImgPath}}
-                    <img src="/{{.ImgPath}}" alt="Post image">
+                    {{if .Data.ImgPath}}
+                    <img src="/{{.Data.ImgPath}}" alt="Post image">
                     {{end}}
-                    <p>{{.Content}}</p>
+                    <p>{{.Data.Content}}</p>
                 </div>
                 <div class="like-dislike-section">
-                    <form method="post" action="/post/{{.ID}}/like" style="display: inline;">
+                    <form method="post" action="/post/{{.Data.ID}}/like" style="display: inline;">
                         <input type="hidden" name="is_like" value="true">
-                        <button type="submit" class="btn-like">👍 {{.Likes}}</button>
+                        <button type="submit" class="btn-like">👍 {{.Data.Likes}}</button>
                     </form>
 
-                    <form method="post" action="/post/{{.ID}}/like" style="display: inline;">
+                    <form method="post" action="/post/{{.Data.ID}}/like" style="display: inline;">
                         <input type="hidden" name="is_like" value="false">
-                        <button type="submit" class="btn-dislike">👎 {{.Dislikes}}</button>
+                        <button type="submit" class="btn-dislike">👎 {{.Data.Dislikes}}</button>
                     </form>
                 </div>
             </div>
 
             <div class="comments-section">
-                <form class="comment-form" method="post" action="/post/{{.ID}}">
+                <form class="comment-form" method="post" action="/post/{{.Data.ID}}">
                     <textarea id="new-comment" name="comment" placeholder="Write something..." required></textarea>
                     <button type="submit" class="btn-primary">Post Comment</button>
                 </form>
 
-                {{if .Comments}}
-                {{range .Comments}}
+                {{if .Data.Comments}}
+                {{range .Data.Comments}}
                 <div class="comment">
                     <img class="avatar" src="/static/img/pngegg.png" alt="Avatar">
                     <div class="comment-body">
