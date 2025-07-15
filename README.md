@@ -18,4 +18,5 @@ View command line output with `docker compose logs`, add `-n 10` to view last 10
 
 The data storage of this website is handled in SQL, with various tables for different types of data.
 
-![alt text](https://gitea.kood.tech/daniilbulatov2/literary-lions/raw/main/backend/database/ERD.png "Entity Relationship Diagram")
+Here's an entity relationship diagram, showing how all the tables reference each other.
+![alt text](/backend/database/ERD.png "Entity Relationship Diagram")
