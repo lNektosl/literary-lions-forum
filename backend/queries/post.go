@@ -135,3 +135,37 @@ func GetPost(id uint64) data.Post {
 	}
 	return *post
 }
+
+func GetLikedPostsByUser(userID uint64) ([]data.Post, error) {
+	db := database.GetDB()
+
+	query := `
+		SELECT p.id, p.user_id, p.title, p.content, p.img_path, p.created_at
+		FROM posts p
+		INNER JOIN likes l ON p.id = l.post_id
+		WHERE l.user_id = ? AND l.is_like = TRUE
+		ORDER BY l.created_at DESC
+	`
+
+	rows, err := db.Query(query, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var posts []data.Post
+	for rows.Next() {
+		var post data.Post
+		err := rows.Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.Img_path, &post.CreatedAt)
+		if err != nil {
+			return nil, err
+		}
+		posts = append(posts, post)
+	}
+
+	if rows.Err() != nil {
+		return nil, rows.Err()
+	}
+
+	return posts, nil
+}

@@ -145,3 +145,10 @@ func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 	}
 	http.Redirect(w, r, fmt.Sprintf("/post/%d", postID), http.StatusSeeOther)
 }
+
+func MapPostsToMinPostDTO(d data.Post) dto.MinPostDTO {
+	return dto.MinPostDTO{
+		ID:    d.ID,
+		Title: d.Title,
+	}
+}

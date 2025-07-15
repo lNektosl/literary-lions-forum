@@ -1,19 +1,60 @@
 package endpoints
 
 import (
-	"errors"
+	err "errors"
+	"forum/backend/queries"
+	"forum/data"
 	"forum/data/dto"
+	"forum/frontend/errors"
 	"net/http"
 )
 
 var errorMap = map[string]error{
-	"username_exists":   errors.New("user with this name already exists"),
-	"email_exists":      errors.New("user with this email already exists"),
-	"password_mismatch": errors.New("passwords are different"),
+	"username_exists":   err.New("user with this name already exists"),
+	"email_exists":      err.New("user with this email already exists"),
+	"password_mismatch": err.New("passwords are different"),
 }
 
 func GetProfilePage(w http.ResponseWriter, r *http.Request) {
-	RenderTemplate(w, "profile.html", nil)
+	userID, err := GetUserIDFromCookie(r)
+	if err != nil {
+		http.Redirect(w, r, "/login", http.StatusSeeOther)
+		return
+	}
+	user, err := queries.GetUserByID(userID)
+	if err != nil {
+		errors.Handle404(w, r)
+		return
+	}
+
+	createdPosts, err := queries.GetPostsByUser(userID)
+	if err != nil {
+		createdPosts = []data.Post{}
+	}
+	var createdPostsDTO []dto.MinPostDTO
+	for _, d := range createdPosts {
+		minPostDTO := MapPostsToMinPostDTO(d)
+		createdPostsDTO = append(createdPostsDTO, minPostDTO)
+	}
+
+	likedPosts, err := queries.GetLikedPostsByUser(userID)
+	if err != nil {
+		likedPosts = []data.Post{}
+	}
+	var likedPostsDTO []dto.MinPostDTO
+	for _, d := range likedPosts {
+		minPostDTO := MapPostsToMinPostDTO(d)
+		likedPostsDTO = append(likedPostsDTO, minPostDTO)
+	}
+
+	DTO := dto.UserPageDTO{
+		Username:     user.Username,
+		Email:        user.Email,
+		Data:         user.CreatedAt.Format("02 Jan 2006 15:04"),
+		CreatedPosts: createdPostsDTO,
+		LikedPosts:   likedPostsDTO,
+	}
+	RenderTemplate(w, "profile.html", DTO)
 }
 
 func GetLoginPage(w http.ResponseWriter, r *http.Request) {

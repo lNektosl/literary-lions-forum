@@ -34,3 +34,8 @@ type PostView struct {
 	Content   string
 	CreatedAt string
 }
+
+type MinPostDTO struct {
+	ID    uint64
+	Title string
+}
