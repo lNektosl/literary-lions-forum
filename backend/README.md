@@ -1,4 +1,4 @@
 Backend code for the forum, including:
-- database code.
+- SQL database schema and SQL queries.
 - business logic.
-- packing data for the frontend.
+- functions that can be accessed from the frontend.
