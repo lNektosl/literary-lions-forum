@@ -95,7 +95,6 @@ func Handle400(w http.ResponseWriter, r *http.Request, message string) {
     </div>
     <p>Please check your input and try again.</p>
     <div class="actions">
-        <a href="javascript:history.back()">Go Back</a>
         <a href="/">Go Home</a>
     </div>
 </body>
@@ -132,7 +131,6 @@ func Handle500(w http.ResponseWriter, r *http.Request, err error) {
         <p>Please try again in a few minutes.</p>
     </div>
     <div class="actions">
-        <a href="javascript:history.back()">Go Back</a>
         <a href="/">Go Home</a>
         <a href="/contact">Report Issue</a>
     </div>
