@@ -2,7 +2,6 @@ package queries
 
 import (
 	"database/sql"
-	"fmt"
 	"forum/backend/database"
 	"forum/data"
 )
@@ -15,7 +14,6 @@ func CreateLike(like *data.Like) error {
 
 	db := database.GetDB()
 	_, err := db.Exec(query, like.UserID, like.PostID, like.IsLike)
-	fmt.Print(err)
 	return err
 }
 
