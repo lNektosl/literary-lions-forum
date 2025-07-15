@@ -35,9 +35,8 @@ func GetLikesByPostID(postID uint64) ([]*data.Like, error) {
 	for rows.Next() {
 		var like data.Like
 		var postIDNull sql.NullInt64
-		var commentIDNull sql.NullInt64
 
-		err := rows.Scan(&like.ID, &like.UserID, &postIDNull, &commentIDNull, &like.IsLike, &like.CreatedAt)
+		err := rows.Scan(&like.ID, &like.UserID, &postIDNull, &like.IsLike, &like.CreatedAt)
 		if err != nil {
 			return nil, err
 		}
