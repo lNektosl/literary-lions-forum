@@ -67,6 +67,17 @@
                     {{end}}
                     <p>{{.Content}}</p>
                 </div>
+                <div class="like-dislike-section">
+                    <form method="post" action="/post/{{.ID}}/like" style="display: inline;">
+                        <input type="hidden" name="is_like" value="true">
+                        <button type="submit" class="btn-like">👍 {{.Likes}}</button>
+                    </form>
+
+                    <form method="post" action="/post/{{.ID}}/like" style="display: inline;">
+                        <input type="hidden" name="is_like" value="false">
+                        <button type="submit" class="btn-dislike">👎 {{.Dislikes}}</button>
+                    </form>
+                </div>
             </div>
 
             <div class="comments-section">

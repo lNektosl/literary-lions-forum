@@ -41,12 +41,15 @@ func GetPostPage(w http.ResponseWriter, r *http.Request) {
 	}
 
 	DTO := dto.PostPageDTO{
+		ID:             postID,
 		Title:          post.Title,
 		Content:        post.Content,
 		ImgPath:        *post.Img_path,
 		AuthorUsername: user.Username,
 		CreatedAt:      post.CreatedAt.Format("02 Jan 2006 15:04"),
 		Comments:       comments,
+		Likes:          post.Likes,
+		Dislikes:       post.Dislikes,
 	}
 
 	RenderTemplate(w, "postPage.html", DTO)
