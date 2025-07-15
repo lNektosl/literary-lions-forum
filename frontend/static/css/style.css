@@ -133,9 +133,8 @@ a {
 }
 
 
-
 .footer {
-  margin-top: 50px;
+  margin-top: 150px;
   background-color: #20263e;
   color: #fff;
   padding: 15px 0;
@@ -333,4 +332,40 @@ a .post-card:hover {
     border-radius: 4px;
     font-weight: 600;
     font-size: 14px;
+}
+
+.like-dislike-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.like-dislike-section {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn-like,
+.btn-dislike {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 8px;
+    background-color: #f0f0f0;
+    color: #333;
+    font-weight: 500;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-like:hover {
+    background-color: #d1e7dd;
+    transform: scale(1.05);
+}
+
+.btn-dislike:hover {
+    background-color: #f8d7da;
+    transform: scale(1.05);
 }

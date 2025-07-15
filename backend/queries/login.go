@@ -7,16 +7,21 @@ import (
 )
 
 func LogIn(loginDTO dto.LoginDTO) (session data.Session, err error) {
-	userExists, err := UserExistsByName(loginDTO.Username)
+	userExists, err := UserExistsByEmail(loginDTO.Email)
 	if err != nil {
 		return session, err
 	}
 	if !userExists {
-		err = fmt.Errorf("user %s does not exist", loginDTO.Username)
+		err = fmt.Errorf("user with email %s does not exist", loginDTO.Email)
 		return session, err
 	}
 
-	user, err := checkUserPassword(loginDTO.Username, loginDTO.Password)
+	checkUser, err := GetUserByEmail(loginDTO.Email)
+	if err != nil {
+		return session, err
+	}
+
+	user, err := checkUserPassword(checkUser.Username, loginDTO.Password)
 	if err != nil {
 		return session, err
 	}

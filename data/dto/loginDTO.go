@@ -1,6 +1,6 @@
 package dto
 
 type LoginDTO struct {
-	Username string
+	Email    string
 	Password string
 }

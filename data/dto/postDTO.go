@@ -11,13 +11,16 @@ type PostDTO struct {
 }
 
 type PostPageDTO struct {
+	ID             uint64
 	Title          string
 	AuthorUsername string
 	AuthorAvatar   string
 	CreatedAt      string
 	Content        string
 	ImgPath        string
-	Comments       []data.Comment
+	Comments       []CommentDTO
+	Likes          uint64
+	Dislikes       uint64
 }
 
 type PostFormPageDTO struct {
@@ -30,4 +33,9 @@ type PostView struct {
 	Title     string
 	Content   string
 	CreatedAt string
+}
+
+type MinPostDTO struct {
+	ID    uint64
+	Title string
 }

@@ -44,18 +44,15 @@ CREATE TABLE IF NOT EXISTS post_categories (
     FOREIGN KEY(category_id) REFERENCES categories(id)
 );
 
--- Likes Table (for both posts and comments)
+-- Post Likes Table
 CREATE TABLE IF NOT EXISTS likes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
     post_id INTEGER,
-    comment_id INTEGER,
     is_like BOOLEAN NOT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY(user_id) REFERENCES users(id),
-    FOREIGN KEY(post_id) REFERENCES posts(id),
-    FOREIGN KEY(comment_id) REFERENCES comments(id)
-    -- Either post_id or comment_id will be set, not both
+    FOREIGN KEY(post_id) REFERENCES posts(id)
 );
 
 -- Sessions Table (for managing login sessions)

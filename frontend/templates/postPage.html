@@ -24,7 +24,7 @@
         <div class="nav-container flex-container container">
             <a href="/" class="nav-link">Home</a>
             <a href="/" class="nav-link">Topics</a>
-            <a href="/login" class="nav-link">Registartion/Login</a>
+            <a href="/login" class="nav-link">Registration/Login</a>
             <a href="/profile" class="nav-link">Profile</a>
         </div>
     </div>
@@ -67,11 +67,22 @@
                     {{end}}
                     <p>{{.Content}}</p>
                 </div>
+                <div class="like-dislike-section">
+                    <form method="post" action="/post/{{.ID}}/like" style="display: inline;">
+                        <input type="hidden" name="is_like" value="true">
+                        <button type="submit" class="btn-like">👍 {{.Likes}}</button>
+                    </form>
+
+                    <form method="post" action="/post/{{.ID}}/like" style="display: inline;">
+                        <input type="hidden" name="is_like" value="false">
+                        <button type="submit" class="btn-dislike">👎 {{.Dislikes}}</button>
+                    </form>
+                </div>
             </div>
 
             <div class="comments-section">
-                <form class="comment-form">
-                    <textarea id="new-comment" placeholder="Write something..." required></textarea>
+                <form class="comment-form" method="post" action="/post/{{.ID}}">
+                    <textarea id="new-comment" name="comment" placeholder="Write something..." required></textarea>
                     <button type="submit" class="btn-primary">Post Comment</button>
                 </form>
 
