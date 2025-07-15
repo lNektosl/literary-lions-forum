@@ -18,12 +18,12 @@ var errorMap = map[string]error{
 func GetProfilePage(w http.ResponseWriter, r *http.Request) {
 	userID, err := GetUserIDFromCookie(r)
 	if err != nil {
-		http.Redirect(w, r, "/login", http.StatusSeeOther)
+		errors.HandleAuthError(w,r, "Please login to view your profile")
 		return
 	}
 	user, err := queries.GetUserByID(userID)
 	if err != nil {
-		errors.Handle404(w, r)
+		errors.HandleDatabaseError(w,r, err)
 		return
 	}
 
