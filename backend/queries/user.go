@@ -103,6 +103,21 @@ func UserExistsByName(username string) (bool, error) {
 	return true, nil
 }
 
+func GetUserByEmail(email string) (*data.User, error) {
+	query := `SELECT id, username, email, password_hash, created_at FROM users WHERE email = ?`
+
+	db := database.GetDB()
+	row := db.QueryRow(query, email)
+
+	var user data.User
+	err := row.Scan(&user.ID, &user.Username, &user.Email, &user.PasswordHash, &user.CreatedAt)
+	if err != nil {
+		return nil, err
+	}
+
+	return &user, nil
+}
+
 func UserExistsByEmail(email string) (bool, error) {
 	query := `SELECT 1 FROM users WHERE email = ? LIMIT 1`
 

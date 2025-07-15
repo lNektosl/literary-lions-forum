@@ -16,11 +16,11 @@ func LogIn(w http.ResponseWriter, r *http.Request) {
 	}
 
 	loginDTO := dto.LoginDTO{
-		Username: r.FormValue("username"),
+		Email:    r.FormValue("email"),
 		Password: r.FormValue("password"),
 	}
 
-	log.Printf("user %s attempted to log in.", loginDTO.Username)
+	log.Printf("login attempt with email %s", loginDTO.Email)
 
 	session, err := queries.LogIn(loginDTO)
 	if err != nil {
@@ -29,7 +29,7 @@ func LogIn(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	log.Printf("user %s successfully logged in.", loginDTO.Username)
+	log.Printf("successful login with email %s", loginDTO.Email)
 
 	sessionCookie := http.Cookie{
 		Name:    "session_id",
