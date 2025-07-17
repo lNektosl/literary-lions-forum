@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"forum/backend/queries"
 	"forum/data"
-	"forum/frontend/errors"
+	"forum/frontend/packageerrors"
 	"net/http"
 	"strconv"
 
@@ -18,7 +18,7 @@ func AddComment(w http.ResponseWriter, r *http.Request) {
 
 	postID, err := strconv.ParseUint(postIDStr, 10, 64)
 	if err != nil {
-		errors.Handle400(w, r, "Invalid post ID")
+		packageerrors.Handle400(w, r, "Invalid post ID")
 		return
 	}
 
@@ -38,7 +38,7 @@ func AddComment(w http.ResponseWriter, r *http.Request) {
 	err = queries.CreateComment(comment)
 
 	if err != nil {
-		errors.Handle400(w, r, "Unable to create comment")
+		packageerrors.Handle400(w, r, "Unable to create comment")
 		return
 	}
 

@@ -3,7 +3,7 @@ package endpoints
 import (
 	"forum/backend/queries"
 	"forum/data/dto"
-	"forum/frontend/errors"
+	"forum/frontend/packageerrors"
 	"html/template"
 	"net/http"
 )
@@ -11,7 +11,7 @@ import (
 func RenderTemplate(w http.ResponseWriter, r *http.Request, name string, data any) {
 	categories, err := queries.GetAllCategories()
 	if err != nil {
-		errors.Handle500(w, r, err)
+		packageerrors.Handle500(w, r, err)
 		return
 	}
 	isUserLoggedIn := IsUserLoggedIn(r)

@@ -1,17 +1,19 @@
 package endpoints
 
 import (
+	"fmt"
 	"forum/backend/queries"
 	"forum/data/dto"
-	"forum/frontend/errors"
+	"forum/frontend/packageerrors"
 	"log"
 	"net/http"
+	"strings"
 )
 
 func CreateUser(w http.ResponseWriter, r *http.Request) {
 	err := r.ParseForm()
 	if err != nil {
-		errors.Handle400(w, r, "Invalid registration details")
+		packageerrors.Handle400(w, r, "Invalid registration details")
 		return
 	}
 
@@ -26,22 +28,28 @@ func CreateUser(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/registration?error=password_mismatch", http.StatusSeeOther)
 		return
 	}
-	userExists, _ := queries.UserExistsByEmail(registrationDTO.Email)
 
+	userExists, _ := queries.UserExistsByEmail(registrationDTO.Email)
 	if userExists {
 		http.Redirect(w, r, "/registration?error=email_exists", http.StatusSeeOther)
 		return
 	}
+
 	userExists, _ = queries.UserExistsByName(registrationDTO.Username)
 	if userExists {
 		http.Redirect(w, r, "/registration?error=username_exists", http.StatusSeeOther)
 		return
 	}
 
-	err = queries.CreateUser(registrationDTO)
+	code := isSecurePassword(registrationDTO.Password)
+	if code != "" {
+		http.Redirect(w, r, fmt.Sprintf("/registration?error=%s", code), http.StatusSeeOther)
+		return
+	}
 
+	err = queries.CreateUser(registrationDTO)
 	if err != nil {
-		errors.Handle500(w, r, err)
+		packageerrors.Handle500(w, r, err)
 		return
 	}
 
@@ -50,4 +58,16 @@ func CreateUser(w http.ResponseWriter, r *http.Request) {
 	log.Printf("Email: %s", registrationDTO.Email)
 
 	http.Redirect(w, r, "/login", http.StatusSeeOther)
+}
+
+func isSecurePassword(passwordCandidate string) string {
+	if len(passwordCandidate) < 6 {
+		return "password_too_short_six"
+	}
+
+	if !strings.ContainsFunc(passwordCandidate, func(r rune) bool { return r >= '0' && r <= '9' }) {
+		return "pasword_must_contain_number"
+	}
+
+	return ""
 }

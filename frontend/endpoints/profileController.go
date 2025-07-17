@@ -1,12 +1,12 @@
 package endpoints
 
 import (
-	err "errors"
+	"errors"
 	"fmt"
 	"forum/backend/queries"
 	"forum/data"
 	"forum/data/dto"
-	"forum/frontend/errors"
+	"forum/frontend/packageerrors"
 	"net/http"
 
 	"github.com/google/uuid"
@@ -14,11 +14,13 @@ import (
 )
 
 var errorMap = map[string]error{
-	"username_exists":   err.New("user with this name already exists"),
-	"email_exists":      err.New("user with this email already exists"),
-	"password_mismatch": err.New("passwords are different"),
-	"login_err":         err.New("login or password is incorrect"),
-	"must_log_in":       err.New("please log in to access that page"),
+	"username_exists":              errors.New("user with this name already exists"),
+	"email_exists":                 errors.New("user with this email already exists"),
+	"password_mismatch":            errors.New("passwords are different"),
+	"login_err":                    errors.New("login or password is incorrect"),
+	"must_log_in":                  errors.New("please log in to access that page"),
+	"password_too_short_six":       errors.New("password must be at least six characters long"),
+	"password_must_contain_number": errors.New("password must contain a number"),
 }
 
 func GetProfilePage(w http.ResponseWriter, r *http.Request) {
@@ -39,20 +41,20 @@ func GetProfilePage(w http.ResponseWriter, r *http.Request) {
 		}
 		requested_username, err = queries.GetUserNameByID(userID)
 		if err != nil {
-			errors.HandleDatabaseError(w, r, fmt.Errorf("Failed to get username from session cookie's owner, try logging in again."))
+			packageerrors.HandleDatabaseError(w, r, fmt.Errorf("Failed to get username from session cookie's owner, try logging in again."))
 		}
 		http.Redirect(w, r, fmt.Sprintf("/profile/%s", requested_username), http.StatusFound)
 		return
 	} else {
 		userID, err = queries.GetUserIDByUsername(requested_username)
 		if err != nil {
-			errors.Handle404(w, r)
+			packageerrors.Handle404(w, r)
 		}
 	}
 
 	user, err := queries.GetUserByID(userID)
 	if err != nil {
-		errors.HandleDatabaseError(w, r, err)
+		packageerrors.HandleDatabaseError(w, r, err)
 		return
 	}
 

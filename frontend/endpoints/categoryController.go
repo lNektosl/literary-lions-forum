@@ -3,7 +3,7 @@ package endpoints
 import (
 	"forum/backend/queries"
 	"forum/data/dto"
-	"forum/frontend/errors"
+	"forum/frontend/packageerrors"
 	"net/http"
 	"strconv"
 
@@ -17,12 +17,12 @@ func GetCategoryPage(w http.ResponseWriter, r *http.Request) {
 
 	categoryID, err := strconv.ParseUint(categoryIDStr, 10, 64)
 	if err != nil {
-		errors.Handle400(w, r, "Invalid category ID")
+		packageerrors.Handle400(w, r, "Invalid category ID")
 		return
 	}
 	posts, err := queries.GetPostsByCategory(categoryID)
 	if err != nil {
-		errors.Handle500(w, r, err)
+		packageerrors.Handle500(w, r, err)
 		return
 	}
 	var DTOPosts []dto.PostView
