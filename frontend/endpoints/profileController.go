@@ -13,17 +13,18 @@ var errorMap = map[string]error{
 	"username_exists":   err.New("user with this name already exists"),
 	"email_exists":      err.New("user with this email already exists"),
 	"password_mismatch": err.New("passwords are different"),
+	"login_err":         err.New("incorrect login and password combination"),
 }
 
 func GetProfilePage(w http.ResponseWriter, r *http.Request) {
 	userID, err := GetUserIDFromCookie(r)
 	if err != nil {
-		errors.HandleAuthError(w,r, "Please login to view your profile")
+		errors.HandleAuthError(w, r, "Please login to view your profile")
 		return
 	}
 	user, err := queries.GetUserByID(userID)
 	if err != nil {
-		errors.HandleDatabaseError(w,r, err)
+		errors.HandleDatabaseError(w, r, err)
 		return
 	}
 
@@ -58,7 +59,10 @@ func GetProfilePage(w http.ResponseWriter, r *http.Request) {
 }
 
 func GetLoginPage(w http.ResponseWriter, r *http.Request) {
-	RenderTemplate(w, r, "login.html", nil)
+	errorData := dto.ErrorDTO{
+		Error: errorMap[r.URL.Query().Get("error")],
+	}
+	RenderTemplate(w, r, "login.html", errorData)
 }
 
 func GetRegistrationPage(w http.ResponseWriter, r *http.Request) {

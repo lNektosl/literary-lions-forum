@@ -7,6 +7,7 @@ import (
 	"forum/data/dto"
 	"forum/frontend/errors"
 	"io"
+	"log"
 	"net/http"
 	"os"
 	"strconv"
@@ -97,6 +98,15 @@ func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 	file, handler, err := r.FormFile("imageUpload")
 	if err == nil {
 		defer file.Close()
+		uploadDir := "frontend/static/img/uploads"
+		if _, err := os.Stat(uploadDir); os.IsNotExist(err) {
+			// Create dir
+			if err := os.MkdirAll(uploadDir, 0755); err != nil {
+				log.Printf("Ошибка создания директории: %v", err)
+				http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+				return
+			}
+		}
 		savePath = fmt.Sprintf("static/img/uploads/%s", handler.Filename)
 		filePath := fmt.Sprintf("frontend/%s", savePath)
 		dst, err := os.Create(filePath)

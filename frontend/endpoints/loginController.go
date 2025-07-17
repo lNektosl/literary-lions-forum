@@ -24,8 +24,7 @@ func LogIn(w http.ResponseWriter, r *http.Request) {
 
 	session, err := queries.LogIn(loginDTO)
 	if err != nil {
-		http.Error(w, "Error logging in, please contact an administrator", http.StatusInternalServerError)
-		log.Printf("Error logging in: %s.", err.Error())
+		http.Redirect(w, r, "/registration?error=login_err", http.StatusSeeOther)
 		return
 	}
 

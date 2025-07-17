@@ -8,11 +8,10 @@ import (
 	"net/http"
 )
 
-
 func CreateUser(w http.ResponseWriter, r *http.Request) {
 	err := r.ParseForm()
 	if err != nil {
-		errors.Handle400(w,r, "Invalid registration details")
+		errors.Handle400(w, r, "Invalid registration details")
 		return
 	}
 
@@ -24,25 +23,25 @@ func CreateUser(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if registrationDTO.Password != registrationDTO.PasswordConformation {
-		errors.Handle400(w,r, "Passwords do not match")
+		http.Redirect(w, r, "/registration?error=password_mismatch", http.StatusSeeOther)
 		return
 	}
 	userExists, _ := queries.UserExistsByEmail(registrationDTO.Email)
 
 	if userExists {
-		errors.Handle400(w,r, "An account with this email already exists")
+		http.Redirect(w, r, "/registration?error=email_exists", http.StatusSeeOther)
 		return
 	}
 	userExists, _ = queries.UserExistsByName(registrationDTO.Username)
 	if userExists {
-		errors.Handle400(w,r, "This username is already taken")
+		http.Redirect(w, r, "/registration?error=username_exists", http.StatusSeeOther)
 		return
 	}
 
 	err = queries.CreateUser(registrationDTO)
 
 	if err != nil {
-		errors.Handle500(w,r, err)
+		errors.Handle500(w, r, err)
 		return
 	}
 
