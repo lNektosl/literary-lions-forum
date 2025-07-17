@@ -34,12 +34,14 @@ func GetProfilePage(w http.ResponseWriter, r *http.Request) {
 		userID, err = GetUserIDFromCookie(r)
 		if err != nil {
 			http.Redirect(w, r, "/login", http.StatusSeeOther)
+			return
 		}
 		requested_username, err = queries.GetUserNameByID(userID)
 		if err != nil {
 			errors.HandleDatabaseError(w, r, fmt.Errorf("Failed to get username from session cookie's owner, try logging in again."))
 		}
 		http.Redirect(w, r, fmt.Sprintf("/profile/%s", requested_username), http.StatusFound)
+		return
 	} else {
 		userID, err = queries.GetUserIDByUsername(requested_username)
 		if err != nil {
