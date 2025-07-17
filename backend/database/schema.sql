@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS post_likes (
 
 -- Sessions Table (for managing login sessions)
 CREATE TABLE IF NOT EXISTS sessions (
-    id TEXT PRIMARY KEY, -- UUID as string
+    id UUID PRIMARY KEY,
     user_id UUID NOT NULL,
     expires_at DATETIME NOT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,

@@ -7,7 +7,7 @@ import (
 )
 
 type Session struct {
-	ID        string
+	ID        uuid.UUID
 	UserID    uuid.UUID
 	ExpiresAt time.Time
 	CreatedAt time.Time

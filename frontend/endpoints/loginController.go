@@ -35,7 +35,7 @@ func LogIn(w http.ResponseWriter, r *http.Request) {
 
 	sessionCookie := http.Cookie{
 		Name:     "session_id",
-		Value:    session.ID,
+		Value:    session.ID.String(),
 		Expires:  session.ExpiresAt,
 		Path:     "/",
 		HttpOnly: true,
@@ -47,20 +47,15 @@ func LogIn(w http.ResponseWriter, r *http.Request) {
 }
 
 func LogOut(w http.ResponseWriter, r *http.Request) {
-	cookie, err := r.Cookie("session_id")
-	if err == nil {
-		_ = queries.DeleteSessionByID(cookie.Value)
-
-		expiredCookie := http.Cookie{
-			Name:     "session_id",
-			Value:    "",
-			Path:     "/",
-			Expires:  time.Unix(0, 0),
-			MaxAge:   -1,
-			HttpOnly: true,
-		}
-		http.SetCookie(w, &expiredCookie)
+	expiredCookie := http.Cookie{
+		Name:     "session_id",
+		Value:    "",
+		Path:     "/",
+		Expires:  time.Unix(0, 0),
+		MaxAge:   -1,
+		HttpOnly: true,
 	}
+	http.SetCookie(w, &expiredCookie)
 
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
@@ -80,7 +75,12 @@ func GetSessionFromCookie(r *http.Request) (*data.Session, error) {
 		return nil, err
 	}
 
-	return queries.GetSessionByID(cookie.Value)
+	sessionID, err := uuid.Parse(cookie.Value)
+	if err != nil {
+		return nil, err
+	}
+
+	return queries.GetSessionByID(sessionID)
 }
 
 func IsUserLoggedIn(r *http.Request) bool {
