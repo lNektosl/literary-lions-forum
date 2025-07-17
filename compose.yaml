@@ -1,6 +1,8 @@
 services:
   server:
     build: .
+    volumes:
+      - ./database-volume:/app/database-volume
     container_name: literary-lions
     restart: always
     ports:

@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS post_categories (
 );
 
 -- Post Likes Table
-CREATE TABLE IF NOT EXISTS likes (
+CREATE TABLE IF NOT EXISTS post_likes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id UUID NOT NULL,
     post_id INTEGER,

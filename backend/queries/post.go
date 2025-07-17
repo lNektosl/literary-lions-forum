@@ -68,12 +68,12 @@ func GetPostByID(id uint64) (*data.Post, error) {
 	}
 
 	// Get like count
-	likeQuery := `SELECT COUNT(*) FROM likes WHERE post_id =? AND is_like = TRUE`
+	likeQuery := `SELECT COUNT(*) FROM post_likes WHERE post_id =? AND is_like = TRUE`
 	row = db.QueryRow(likeQuery, id)
 	row.Scan(&post.Likes)
 
 	// GEt dislike count
-	dislikeQuery := `SELECT COUNT(*) FROM likes WHERE post_id = ? AND is_like = FALSE`
+	dislikeQuery := `SELECT COUNT(*) FROM post_likes WHERE post_id = ? AND is_like = FALSE`
 	row = db.QueryRow(dislikeQuery, post.ID)
 	row.Scan(&post.Dislikes)
 
@@ -100,12 +100,12 @@ func GetPostsByUser(userID uuid.UUID) ([]data.Post, error) {
 		}
 
 		// Get like count for this post
-		likeQuery := `SELECT COUNT(*) FROM likes WHERE post_id = ? AND is_like = TRUE`
+		likeQuery := `SELECT COUNT(*) FROM post_likes WHERE post_id = ? AND is_like = TRUE`
 		row := db.QueryRow(likeQuery, post.ID)
 		row.Scan(&post.Likes)
 
 		// Get dislike count for this post
-		dislikeQuery := `SELECT COUNT(*) FROM likes WHERE post_id = ? AND is_like = FALSE`
+		dislikeQuery := `SELECT COUNT(*) FROM post_likes WHERE post_id = ? AND is_like = FALSE`
 		row = db.QueryRow(dislikeQuery, post.ID)
 		row.Scan(&post.Dislikes)
 
@@ -144,7 +144,7 @@ func GetLikedPostsByUser(userID uuid.UUID) ([]data.Post, error) {
 	query := `
 		SELECT p.id, p.user_id, p.title, p.content, p.img_path, p.created_at
 		FROM posts p
-		INNER JOIN likes l ON p.id = l.post_id
+		INNER JOIN post_likes l ON p.id = l.post_id
 		WHERE l.user_id = ? AND l.is_like = TRUE
 		ORDER BY l.created_at DESC
 	`
