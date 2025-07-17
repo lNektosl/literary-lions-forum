@@ -12,6 +12,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("Database initialization failed: %v", err)
 	}
+	defer database.CloseDB()
 
 	err = queries.SeedDefaultCategories()
 	if err != nil {

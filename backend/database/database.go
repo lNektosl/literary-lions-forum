@@ -15,7 +15,7 @@ func InitDB() error {
 	var err error
 
 	// Open SQLite database (creates the file if it doesn't exist)
-	DB, err = sql.Open("sqlite", "./forum.db") // Note: "sqlite" not "sqlite3"
+	DB, err = sql.Open("sqlite", "./database-volume/forum.db") // Note: "sqlite" not "sqlite3"
 	if err != nil {
 		return err
 	}
@@ -34,6 +34,12 @@ func InitDB() error {
 	}
 
 	return nil
+}
+func CloseDB() {
+	err := DB.Close()
+	if err != nil {
+		log.Fatalf("Error closing DB: %s", err.Error())
+	}
 }
 
 // GetDB returns the database connection (for your colleagues to use)

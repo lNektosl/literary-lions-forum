@@ -8,7 +8,7 @@ import (
 
 func CreateLike(like *data.Like) error {
 	query := `
-		INSERT INTO likes (user_id, post_id, is_like)
+		INSERT INTO post_likes (user_id, post_id, is_like)
 		VALUES (?, ?, ?)
 	`
 
@@ -20,7 +20,7 @@ func CreateLike(like *data.Like) error {
 func GetLikesByPostID(postID uint64) ([]*data.Like, error) {
 	query := `
 		SELECT id, user_id, post_id, is_like, created_at
-		FROM likes
+		FROM post_likes
 		WHERE post_id = ?
 	`
 
@@ -57,7 +57,7 @@ func DeleteLikeIfExists(userID uint64, postID uint64) error {
 
 	// check if like exists
 	var id uint64
-	queryCheck := `SELECT id FROM likes WHERE user_id = ? AND post_id = ? LIMIT 1`
+	queryCheck := `SELECT id FROM post_likes WHERE user_id = ? AND post_id = ? LIMIT 1`
 	err := db.QueryRow(queryCheck, userID, postID).Scan(&id)
 	if err != nil {
 		if err == sql.ErrNoRows {
@@ -67,7 +67,7 @@ func DeleteLikeIfExists(userID uint64, postID uint64) error {
 	}
 
 	// if exists delete
-	queryDelete := `DELETE FROM likes WHERE id = ?`
+	queryDelete := `DELETE FROM post_likes WHERE id = ?`
 	_, err = db.Exec(queryDelete, id)
 	return err
 }
@@ -75,13 +75,13 @@ func DeleteLikeIfExists(userID uint64, postID uint64) error {
 func GetLikeDislikeCount(postID uint64) (likesCount int, dislikesCount int, err error) {
 	db := database.GetDB()
 
-	likeQuery := `SELECT COUNT(*) FROM likes WHERE post_id = ? AND is_like = TRUE`
+	likeQuery := `SELECT COUNT(*) FROM post_likes WHERE post_id = ? AND is_like = TRUE`
 	err = db.QueryRow(likeQuery, postID).Scan(&likesCount)
 	if err != nil {
 		return
 	}
 
-	dislikeQuery := `SELECT COUNT(*) FROM likes WHERE post_id = ? AND is_like = FALSE`
+	dislikeQuery := `SELECT COUNT(*) FROM post_likes WHERE post_id = ? AND is_like = FALSE`
 	err = db.QueryRow(dislikeQuery, postID).Scan(&dislikesCount)
 	if err != nil {
 		return
