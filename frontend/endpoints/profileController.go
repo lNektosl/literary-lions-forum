@@ -18,6 +18,7 @@ var errorMap = map[string]error{
 	"email_exists":      err.New("user with this email already exists"),
 	"password_mismatch": err.New("passwords are different"),
 	"login_err":         err.New("login or password is incorrect"),
+	"must_log_in":       err.New("please log in to access that page"),
 }
 
 func GetProfilePage(w http.ResponseWriter, r *http.Request) {
@@ -33,7 +34,7 @@ func GetProfilePage(w http.ResponseWriter, r *http.Request) {
 	if requested_username == "" {
 		userID, err = GetUserIDFromCookie(r)
 		if err != nil {
-			http.Redirect(w, r, "/login", http.StatusSeeOther)
+			http.Redirect(w, r, "/login?error=must_log_in", http.StatusSeeOther)
 			return
 		}
 		requested_username, err = queries.GetUserNameByID(userID)
