@@ -1,9 +1,13 @@
 package dto
 
-import "forum/data"
+import (
+	"forum/data"
+
+	"github.com/google/uuid"
+)
 
 type PostDTO struct {
-	User_id      uint64
+	User_id      uuid.UUID
 	Title        string
 	Content      string
 	Img_path     *string

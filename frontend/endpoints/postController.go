@@ -102,7 +102,7 @@ func HandlePostForm(w http.ResponseWriter, r *http.Request) {
 		if _, err := os.Stat(uploadDir); os.IsNotExist(err) {
 			// Create dir
 			if err := os.MkdirAll(uploadDir, 0755); err != nil {
-				log.Printf("Ошибка создания директории: %v", err)
+				log.Printf("Dir creation error %v", err)
 				http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 				return
 			}

@@ -8,6 +8,7 @@ import (
 	"forum/data/dto"
 	"net/mail"
 
+	"github.com/google/uuid"
 	"golang.org/x/crypto/bcrypt"
 )
 
@@ -36,14 +37,14 @@ func CreateUser(registrationDTO dto.RegistrationDTO) error {
 	}
 
 	// 3. Insert into database
-	query := `INSERT INTO users(username, email, password_hash) VALUES (?, ?, ?)`
+	query := `INSERT INTO users(id, username, email, password_hash) VALUES (?, ?, ?, ?)`
 	db := database.GetDB()
-	_, err = db.Exec(query, registrationDTO.Username, registrationDTO.Email, passwordHash)
+	_, err = db.Exec(query, uuid.New(), registrationDTO.Username, registrationDTO.Email, passwordHash)
 
 	return err
 }
 
-func GetUserByID(id uint64) (*data.User, error) {
+func GetUserByID(id uuid.UUID) (*data.User, error) {
 	query := `SELECT id, username, email, password_hash, created_at FROM users WHERE id = ?`
 
 	db := database.GetDB()

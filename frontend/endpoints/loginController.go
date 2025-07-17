@@ -7,6 +7,8 @@ import (
 	"log"
 	"net/http"
 	"time"
+
+	"github.com/google/uuid"
 )
 
 func LogIn(w http.ResponseWriter, r *http.Request) {
@@ -63,10 +65,10 @@ func LogOut(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
 
-func GetUserIDFromCookie(r *http.Request) (uint64, error) {
+func GetUserIDFromCookie(r *http.Request) (uuid.UUID, error) {
 	session, err := GetSessionFromCookie(r)
 	if err != nil {
-		return 0, err
+		return uuid.Max, err
 	}
 
 	return session.UserID, nil

@@ -1,6 +1,10 @@
 package data
 
-import "time"
+import (
+	"time"
+
+	"github.com/google/uuid"
+)
 
 type Comments struct {
 	PostID   uint64    // Unique identifier. Post has the same UID.
@@ -10,7 +14,7 @@ type Comments struct {
 type Comment struct {
 	ID        uint64    `json:"id"`
 	PostID    uint64    `json:"post_id"`
-	UserID    uint64    `json:"user_id"`
+	UserID    uuid.UUID `json:"user_id"`
 	Content   string    `json:"content"`
 	CreatedAt time.Time `json:"created_at"`
 }

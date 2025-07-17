@@ -4,6 +4,8 @@ import (
 	"database/sql"
 	"forum/backend/database"
 	"forum/data"
+
+	"github.com/google/uuid"
 )
 
 func CreateLike(like *data.Like) error {
@@ -52,7 +54,7 @@ func GetLikesByPostID(postID uint64) ([]*data.Like, error) {
 	return likes, nil
 }
 
-func DeleteLikeIfExists(userID uint64, postID uint64) error {
+func DeleteLikeIfExists(userID uuid.UUID, postID uint64) error {
 	db := database.GetDB()
 
 	// check if like exists

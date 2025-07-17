@@ -4,6 +4,8 @@ import (
 	"forum/backend/database"
 	"forum/data"
 	"forum/data/dto"
+
+	"github.com/google/uuid"
 )
 
 func CreatePost(DTO dto.PostDTO) (uint64, error) {
@@ -78,7 +80,7 @@ func GetPostByID(id uint64) (*data.Post, error) {
 	return &post, nil
 }
 
-func GetPostsByUser(userID uint64) ([]data.Post, error) {
+func GetPostsByUser(userID uuid.UUID) ([]data.Post, error) {
 	query := `SELECT id, user_id, title, content, created_at FROM posts WHERE user_id = ? ORDER BY created_at DESC`
 
 	db := database.GetDB()
@@ -136,7 +138,7 @@ func GetPost(id uint64) data.Post {
 	return *post
 }
 
-func GetLikedPostsByUser(userID uint64) ([]data.Post, error) {
+func GetLikedPostsByUser(userID uuid.UUID) ([]data.Post, error) {
 	db := database.GetDB()
 
 	query := `

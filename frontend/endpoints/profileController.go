@@ -71,3 +71,7 @@ func GetRegistrationPage(w http.ResponseWriter, r *http.Request) {
 	}
 	RenderTemplate(w, r, "registration.html", errorData)
 }
+
+func GetOtherUserPtofilePage(w http.ResponseWriter, r *http.Request) {
+
+}

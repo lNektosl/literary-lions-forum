@@ -1,10 +1,14 @@
 package data
 
-import "time"
+import (
+	"time"
+
+	"github.com/google/uuid"
+)
 
 type Session struct {
 	ID        string
-	UserID    uint64
+	UserID    uuid.UUID
 	ExpiresAt time.Time
 	CreatedAt time.Time
 }

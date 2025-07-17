@@ -7,12 +7,13 @@ import (
 	"log"
 	"time"
 
+	"github.com/google/uuid"
 	"golang.org/x/crypto/bcrypt"
 )
 
 var sessionLifetime = 30 * time.Minute
 
-func GenerateNewSession(userID uint64) (session data.Session) {
+func GenerateNewSession(userID uuid.UUID) (session data.Session) {
 	foundNewSession := false
 
 	var newSessionID []byte
@@ -71,10 +72,10 @@ func GetSessionByID(sessionID string) (*data.Session, error) {
 	return &newSession, nil
 }
 
-func GetUserIDBySessionID(sessionID string) (uint64, error) {
+func GetUserIDBySessionID(sessionID string) (uuid.UUID, error) {
 	session, err := GetSessionByID(sessionID)
 	if err != nil {
-		return 0, err
+		return uuid.Max, err
 	}
 
 	return session.UserID, nil
