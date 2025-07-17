@@ -6,6 +6,7 @@ import (
 	"forum/data/dto"
 	"log"
 	"net/http"
+	"time"
 )
 
 func LogIn(w http.ResponseWriter, r *http.Request) {
@@ -24,19 +25,40 @@ func LogIn(w http.ResponseWriter, r *http.Request) {
 
 	session, err := queries.LogIn(loginDTO)
 	if err != nil {
-		http.Redirect(w, r, "/registration?error=login_err", http.StatusSeeOther)
+		http.Redirect(w, r, "/login?error=login_err", http.StatusSeeOther)
 		return
 	}
 
 	log.Printf("successful login with email %s", loginDTO.Email)
 
 	sessionCookie := http.Cookie{
-		Name:    "session_id",
-		Value:   session.ID,
-		Expires: session.ExpiresAt,
+		Name:     "session_id",
+		Value:    session.ID,
+		Expires:  session.ExpiresAt,
+		Path:     "/",
+		HttpOnly: true,
 	}
 
 	http.SetCookie(w, &sessionCookie)
+
+	http.Redirect(w, r, "/", http.StatusSeeOther)
+}
+
+func LogOut(w http.ResponseWriter, r *http.Request) {
+	cookie, err := r.Cookie("session_id")
+	if err == nil {
+		_ = queries.DeleteSessionByID(cookie.Value)
+
+		expiredCookie := http.Cookie{
+			Name:     "session_id",
+			Value:    "",
+			Path:     "/",
+			Expires:  time.Unix(0, 0),
+			MaxAge:   -1,
+			HttpOnly: true,
+		}
+		http.SetCookie(w, &expiredCookie)
+	}
 
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
@@ -57,4 +79,12 @@ func GetSessionFromCookie(r *http.Request) (*data.Session, error) {
 	}
 
 	return queries.GetSessionByID(cookie.Value)
+}
+
+func IsUserLoggedIn(r *http.Request) bool {
+	session, err := GetSessionFromCookie(r)
+	if err != nil || session.ExpiresAt.Before(time.Now()) {
+		return false
+	}
+	return true
 }

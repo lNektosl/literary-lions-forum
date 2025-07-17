@@ -28,6 +28,7 @@ func UpdatePostLike(w http.ResponseWriter, r *http.Request) {
 
 	if err != nil {
 		http.Redirect(w, r, "/login", http.StatusSeeOther)
+		return
 	}
 
 	// Delete old entrie

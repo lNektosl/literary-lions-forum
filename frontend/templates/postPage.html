@@ -31,7 +31,11 @@
                     {{end}}
                 </ul>
             </div>
-            <a href="/login" class="nav-link">Registration/Login</a>
+            {{if .IsLoggedIn}}
+            <a href="/logout" class="nav-link">Logout</a>
+            {{else}}
+            <a href="/login" class="nav-link">Login</a>
+            {{end}}
             <a href="/profile" class="nav-link">Profile</a>
         </div>
     </div>

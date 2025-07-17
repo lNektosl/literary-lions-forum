@@ -19,7 +19,7 @@
             </a>
         </div>
     </header>
-   <!-- Naviagtion -->
+    <!-- Naviagtion -->
     <div class="nav-menu">
         <div class="nav-container flex-container container">
             <a href="/" class="nav-link">Home</a>
@@ -31,7 +31,11 @@
                     {{end}}
                 </ul>
             </div>
-            <a href="/login" class="nav-link">Registration/Login</a>
+            {{if .IsLoggedIn}}
+            <a href="/logout" class="nav-link">Logout</a>
+            {{else}}
+            <a href="/login" class="nav-link">Login</a>
+            {{end}}
             <a href="/profile" class="nav-link">Profile</a>
         </div>
     </div>
@@ -90,9 +94,9 @@
                     {{end}}
                 </ul>
             </div>
-                <div class="btns">
-                    <a class="btn" href="/post_form">Create Post</a>
-                </div>
+            <div class="btns">
+                <a class="btn" href="/post_form">Create Post</a>
+            </div>
         </div>
 
 

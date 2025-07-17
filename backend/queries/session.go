@@ -79,3 +79,16 @@ func GetUserIDBySessionID(sessionID string) (uint64, error) {
 
 	return session.UserID, nil
 }
+
+func DeleteSessionByID(sessionID string) error {
+	db := database.GetDB()
+
+	query := `DELETE FROM sessions WHERE id = ?`
+	_, err := db.Exec(query, sessionID)
+	if err != nil {
+		log.Printf("Error deleting session with ID %s: %s", sessionID, err.Error())
+		return err
+	}
+
+	return nil
+}

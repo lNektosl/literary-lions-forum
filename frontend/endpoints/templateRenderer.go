@@ -14,9 +14,11 @@ func RenderTemplate(w http.ResponseWriter, r *http.Request, name string, data an
 		errors.Handle500(w, r, err)
 		return
 	}
+	isUserLoggedIn := IsUserLoggedIn(r)
 	DTO := dto.PageDTO{
 		Data:       data,
 		Categories: categories,
+		IsLoggedIn: isUserLoggedIn,
 	}
 	tmpl := template.Must(template.ParseFiles("frontend/templates/" + name))
 

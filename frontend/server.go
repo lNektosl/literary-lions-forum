@@ -29,6 +29,7 @@ func (server *ForumServer) Run() {
 	r.HandleFunc("/registration", endpoints.GetRegistrationPage).Methods("GET")
 	r.HandleFunc("/registration", endpoints.CreateUser).Methods("POST")
 	r.HandleFunc("/category/{id:[0-9]+}", endpoints.GetCategoryPage).Methods("GET")
+	r.HandleFunc("/logout", endpoints.LogOut)
 
 	r.PathPrefix("/static/").Handler(http.StripPrefix("/static/", http.FileServer(http.Dir("frontend/static"))))
 

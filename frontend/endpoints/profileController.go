@@ -13,7 +13,7 @@ var errorMap = map[string]error{
 	"username_exists":   err.New("user with this name already exists"),
 	"email_exists":      err.New("user with this email already exists"),
 	"password_mismatch": err.New("passwords are different"),
-	"login_err":         err.New("incorrect login and password combination"),
+	"login_err":         err.New("login or password is incorrect"),
 }
 
 func GetProfilePage(w http.ResponseWriter, r *http.Request) {
