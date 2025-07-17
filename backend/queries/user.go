@@ -58,6 +58,25 @@ func GetUserByID(id uuid.UUID) (*data.User, error) {
 	return &user, nil
 }
 
+func GetUserNameByID(id uuid.UUID) (username string, err error) {
+	user, err := GetUserByID(id)
+	return user.Username, err
+}
+
+func GetUserIDByUsername(username string) (uuid.UUID, error) {
+	query := `SELECT id FROM users WHERE username = ?`
+
+	db := database.GetDB()
+	row := db.QueryRow(query, username)
+
+	var userID uuid.UUID
+	err := row.Scan(&userID)
+	if err != nil {
+		return uuid.Max, nil
+	}
+	return userID, nil
+}
+
 func checkUserPassword(username, password string) (*data.User, error) {
 	user, err := GetUserByUsername(username)
 	if err != nil {

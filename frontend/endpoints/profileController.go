@@ -2,11 +2,15 @@ package endpoints
 
 import (
 	err "errors"
+	"fmt"
 	"forum/backend/queries"
 	"forum/data"
 	"forum/data/dto"
 	"forum/frontend/errors"
 	"net/http"
+
+	"github.com/google/uuid"
+	"github.com/gorilla/mux"
 )
 
 var errorMap = map[string]error{
@@ -17,11 +21,32 @@ var errorMap = map[string]error{
 }
 
 func GetProfilePage(w http.ResponseWriter, r *http.Request) {
-	userID, err := GetUserIDFromCookie(r)
-	if err != nil {
-		errors.HandleAuthError(w, r, "Please login to view your profile")
-		return
+	vars := mux.Vars(r)
+	requested_username, ok := vars["username"]
+	if !ok {
+		requested_username = ""
 	}
+
+	var userID uuid.UUID
+	var err error
+
+	if requested_username == "" {
+		userID, err = GetUserIDFromCookie(r)
+		if err != nil {
+			http.Redirect(w, r, "/login", http.StatusSeeOther)
+		}
+		requested_username, err = queries.GetUserNameByID(userID)
+		if err != nil {
+			errors.HandleDatabaseError(w, r, fmt.Errorf("Failed to get username from session cookie's owner, try logging in again."))
+		}
+		http.Redirect(w, r, fmt.Sprintf("/profile/%s", requested_username), http.StatusFound)
+	} else {
+		userID, err = queries.GetUserIDByUsername(requested_username)
+		if err != nil {
+			errors.Handle404(w, r)
+		}
+	}
+
 	user, err := queries.GetUserByID(userID)
 	if err != nil {
 		errors.HandleDatabaseError(w, r, err)
@@ -50,8 +75,6 @@ func GetProfilePage(w http.ResponseWriter, r *http.Request) {
 
 	DTO := dto.UserPageDTO{
 		Username:     user.Username,
-		Email:        user.Email,
-		Date:         user.CreatedAt.Format("02 Jan 2006 15:04"),
 		CreatedPosts: createdPostsDTO,
 		LikedPosts:   likedPostsDTO,
 	}
@@ -70,8 +93,4 @@ func GetRegistrationPage(w http.ResponseWriter, r *http.Request) {
 		Error: errorMap[r.URL.Query().Get("error")],
 	}
 	RenderTemplate(w, r, "registration.html", errorData)
-}
-
-func GetOtherUserPtofilePage(w http.ResponseWriter, r *http.Request) {
-
 }
